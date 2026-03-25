@@ -1,0 +1,16 @@
+{
+  "models": {
+    "google/gemini-3.1-flash-lite-preview": {
+      "input_per_million": 0.1,
+      "output_per_million": 0.4
+    },
+    "google/gemini-3.1-pro-preview": {
+      "input_per_million": 1.25,
+      "output_per_million": 5.0
+    }
+  },
+  "search": {
+    "web_default_per_call": 0.02
+  }
+}
+
