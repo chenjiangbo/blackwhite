@@ -6,12 +6,43 @@ services:
     env_file:
       - .env
     environment:
+      ADMIN_API_KEY: ${ADMIN_API_KEY}
       REDIS_URL: redis://redis:6379/0
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/blackwhite
     ports:
       - "8080:8080"
     depends_on:
       - redis
+      - postgres
+    restart: unless-stopped
+
+  console:
+    build:
+      context: .
+      dockerfile: console/Dockerfile
+    environment:
+      GATEWAY_BASE_URL: http://ai-gateway:8080
+      GATEWAY_ADMIN_API_KEY: ${ADMIN_API_KEY}
+      GATEWAY_CONSOLE_APP_ID: ${CONSOLE_APP_ID}
+      GATEWAY_CONSOLE_API_KEY: ${CONSOLE_API_KEY}
+    ports:
+      - "3001:3000"
+    depends_on:
+      - ai-gateway
+    restart: unless-stopped
+
+  cleanup-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "scripts/run_retention_worker.py"]
+    env_file:
+      - .env
+    environment:
+      ADMIN_API_KEY: ${ADMIN_API_KEY}
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/blackwhite
+    depends_on:
       - postgres
     restart: unless-stopped
 
@@ -35,4 +66,3 @@ services:
 
 volumes:
   pgdata:
-

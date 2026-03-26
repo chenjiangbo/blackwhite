@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Gateway Console - Usage &amp; Cost</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#f3f3ff",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#c8c6c6",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed": "#00174c",
+                        "on-primary-fixed-variant": "#003da9",
+                        "background": "#131313",
+                        "on-secondary": "#303030",
+                        "surface": "#131313",
+                        "surface-tint": "#b4c5ff",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#ccfff4",
+                        "on-tertiary-fixed": "#00201c",
+                        "surface-dim": "#131313",
+                        "inverse-on-surface": "#313030",
+                        "on-surface-variant": "#c3c6d8",
+                        "secondary-container": "#474747",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-container": "#b6b5b4",
+                        "inverse-primary": "#0052dd",
+                        "primary": "#b4c5ff",
+                        "secondary": "#c8c6c6",
+                        "primary-container": "#0f62fe",
+                        "outline": "#8c90a2",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-variant": "#353534",
+                        "outline-variant": "#424656",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed-dim": "#73d8c7",
+                        "secondary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#474747",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary-container": "#007e71",
+                        "tertiary-fixed": "#90f4e3",
+                        "tertiary": "#73d8c7",
+                        "on-tertiary": "#003731",
+                        "on-primary": "#002979",
+                        "surface-container": "#201f1f"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(42, 42, 42, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        .tonal-carving-bottom { border-bottom: 1px solid rgba(66, 70, 86, 0.15); }
+        .tonal-carving-right { border-right: 1px solid rgba(66, 70, 86, 0.15); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #353534; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-neutral-900/80 dark:bg-black/80 backdrop-blur-xl flex flex-col py-6 px-4">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-blue-300 dark:text-blue-200">AI Gateway</h1>
+<p class="text-[10px] font-label uppercase tracking-widest text-neutral-500">Kinetic Obsidian Lab</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">forum</span>
+                Chat Playground
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">work</span>
+                Jobs Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">search</span>
+                Requests Explorer
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">stream</span>
+                Stream Inspector
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+                Logs &amp; Audit
+            </a>
+<!-- Active Tab: Usage & Cost -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-blue-300 dark:text-blue-200 bg-neutral-800/50 font-semibold font-['Inter'] text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">payments</span>
+                Usage &amp; Cost
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">key</span>
+                Apps &amp; API Keys
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">memory</span>
+                Providers &amp; Models
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 font-['Inter'] font-medium text-sm tracking-tight scale-98 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+                Recipes &amp; Docs
+            </a>
+</nav>
+<div class="mt-auto pt-6 tonal-carving-top">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Developer Profile" class="w-full h-full object-cover" data-alt="professional portrait of a software developer in a dark studio setting with subtle blue backlighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-_Do2-QMQHxyzJL-WD_QFgPUXUmUmPywbAgh37gnZ3QiK8F2BJjJ7GsUPOGaVfLAWWGofZTHmFkYRcy-M6fRP1NpAxKcIDCvSjqqRlOKYEfdqXD8ShlxWiO6yhq6Tilm0m0fUJwsW2RGXChCjNcK_3Qx9lkKKtMd88r2kz-P_x5YVEgVvkJ6DT18wm53DVIx0vMJ037mlUaqod9UM5coD9EVkJIS7A7M-U8IgtToU2RYdmmWRSNz5jhe-5PT_KthnVn-XQ8sHPqg"/>
+</div>
+<div>
+<p class="text-xs font-semibold text-on-surface">Dev_Lab_01</p>
+<p class="text-[10px] text-neutral-500">Admin Tier</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 left-64 h-16 z-30 bg-neutral-900 dark:bg-neutral-950 border-b border-neutral-800/15 flex justify-between items-center px-8 w-full">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">search</span>
+<input class="bg-surface-container-lowest border-none focus:ring-1 focus:ring-primary rounded px-9 py-1.5 text-[10px] font-['JetBrains_Mono'] tracking-widest text-on-surface w-64 uppercase" placeholder="SEARCH ANALYTICS..." type="text"/>
+</div>
+<nav class="flex items-center gap-6 font-['JetBrains_Mono'] text-xs uppercase tracking-widest h-full">
+<a class="text-neutral-500 dark:text-neutral-400 hover:text-blue-200 dark:hover:text-blue-100 transition-colors cursor-pointer active:opacity-70" href="#">Last 1h</a>
+<a class="text-neutral-500 dark:text-neutral-400 hover:text-blue-200 dark:hover:text-blue-100 transition-colors cursor-pointer active:opacity-70" href="#">24h</a>
+<a class="text-blue-300 dark:text-blue-200 border-b-2 border-blue-300 pb-5 mt-5" href="#">7d</a>
+<a class="text-neutral-500 dark:text-neutral-400 hover:text-blue-200 dark:hover:text-blue-100 transition-colors cursor-pointer active:opacity-70" href="#">Custom</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-neutral-500 hover:text-blue-300 transition-colors cursor-pointer active:opacity-70">refresh</button>
+<button class="material-symbols-outlined text-neutral-500 hover:text-blue-300 transition-colors cursor-pointer active:opacity-70">sensors</button>
+<button class="material-symbols-outlined text-neutral-500 hover:text-blue-300 transition-colors cursor-pointer active:opacity-70">settings</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12 min-h-screen">
+<!-- 1. Overview Cards: Bento Style -->
+<div class="grid grid-cols-12 gap-4 mb-8">
+<div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+<p class="text-[10px] font-label text-neutral-500 uppercase tracking-widest mb-2">Total Cost (Last 30d)</p>
+<h2 class="text-3xl font-headline font-light tracking-tight text-on-surface">$1,482.32</h2>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] font-label px-2 py-0.5 rounded bg-tertiary/20 text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12.4%
+                    </span>
+<span class="text-[10px] font-label text-neutral-500">vs previous period</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl relative overflow-hidden group">
+<p class="text-[10px] font-label text-neutral-500 uppercase tracking-widest mb-2">Forecasted Spend</p>
+<h2 class="text-3xl font-headline font-light tracking-tight text-on-surface">$2,104.50</h2>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] font-label px-2 py-0.5 rounded bg-primary/20 text-primary-fixed-dim">On Track</span>
+<span class="text-[10px] font-label text-neutral-500">Projected through EO Month</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl relative overflow-hidden group border-l-4 border-primary-container/30">
+<p class="text-[10px] font-label text-neutral-500 uppercase tracking-widest mb-2">Efficiency Leader</p>
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-xl font-headline font-medium tracking-tight text-primary-fixed-dim">GPT-4-Turbo</h2>
+<p class="text-xs text-neutral-400 mt-1">84% of total volume</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-['JetBrains_Mono'] text-on-surface">$0.012</p>
+<p class="text-[10px] font-label text-neutral-500">AVG / 1K TOKENS</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Trend Charts -->
+<div class="grid grid-cols-12 gap-4 mb-8">
+<div class="col-span-12 lg:col-span-8 bg-surface p-6 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-sm font-label uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                        Daily Token Usage &amp; Cost Density
+                    </h3>
+<div class="flex gap-2">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-label text-neutral-400">TOKENS</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[10px] font-label text-neutral-400">COST</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<!-- Simple Bar Representation -->
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-32 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/60 h-24"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">MON</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-40 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/60 h-32"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">TUE</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-48 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/60 h-36"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">WED</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-36 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/60 h-28"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">THU</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-56 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-48 shadow-[0_0_15px_rgba(180,197,255,0.3)]"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">FRI</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-44 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/60 h-30"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">SAT</span>
+</div>
+<div class="flex flex-col items-center gap-2 flex-1 group">
+<div class="w-full bg-surface-container-high rounded-t-sm h-32 relative group-hover:bg-primary-container/40 transition-colors">
+<div class="absolute bottom-0 left-0 right-0 bg-primary/60 h-20"></div>
+</div>
+<span class="text-[9px] font-label text-neutral-600">SUN</span>
+</div>
+</div>
+</div>
+<!-- Search Impact Visualization -->
+<div class="col-span-12 lg:col-span-4 bg-surface p-6 rounded-xl flex flex-col">
+<h3 class="text-sm font-label uppercase tracking-widest text-on-surface-variant mb-6">Search Impact Analysis</h3>
+<div class="flex-1 flex flex-col justify-center">
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-[10px] font-label mb-2">
+<span class="text-neutral-500 uppercase">Standard Inference</span>
+<span class="text-on-surface">$0.84 / req</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-neutral-600 w-full"></div>
+</div>
+</div>
+<div class="relative">
+<div class="flex justify-between text-[10px] font-label mb-2">
+<span class="text-tertiary uppercase">Search-Enabled (RAG)</span>
+<span class="text-tertiary font-bold">$1.12 / req</span>
+</div>
+<div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[133%]"></div>
+</div>
+<div class="mt-4 p-4 rounded bg-tertiary/5 border border-tertiary/10">
+<p class="text-[11px] leading-relaxed text-tertiary-fixed-dim">
+                                    Enabling search adds an average overhead of <span class="font-bold underline">33%</span> per request due to vector retrieval and context window expansion.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-2 bg-surface-container-highest hover:bg-surface-bright text-[10px] font-label uppercase tracking-widest transition-colors rounded">Optimize Embeddings</button>
+</div>
+</div>
+<!-- 3. Breakdown Sections: Tabbed -->
+<div class="bg-surface rounded-xl overflow-hidden mb-8">
+<div class="px-6 py-4 border-b border-outline-variant/15 flex items-center justify-between">
+<div class="flex gap-8">
+<button class="text-xs font-label uppercase tracking-widest text-primary border-b-2 border-primary pb-4 -mb-4.5">By App</button>
+<button class="text-xs font-label uppercase tracking-widest text-neutral-500 hover:text-neutral-300 pb-4 -mb-4.5 transition-colors">By Model</button>
+<button class="text-xs font-label uppercase tracking-widest text-neutral-500 hover:text-neutral-300 pb-4 -mb-4.5 transition-colors">By Endpoint</button>
+</div>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-sm p-1.5 rounded hover:bg-surface-container-high transition-colors text-neutral-500">download</button>
+<button class="material-symbols-outlined text-sm p-1.5 rounded hover:bg-surface-container-high transition-colors text-neutral-500">filter_list</button>
+</div>
+</div>
+<div class="p-6 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] font-label text-neutral-500 uppercase tracking-[0.2em]">
+<th class="pb-4 font-medium">Application Name</th>
+<th class="pb-4 font-medium">Requests</th>
+<th class="pb-4 font-medium">Tokens (In/Out)</th>
+<th class="pb-4 font-medium">Success Rate</th>
+<th class="pb-4 font-medium text-right">Cost</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-t border-outline-variant/10 hover:bg-surface-bright transition-colors cursor-pointer group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="font-medium">Customer_Bot_V4</span>
+</div>
+</td>
+<td class="py-4 font-['JetBrains_Mono'] text-xs">42,801</td>
+<td class="py-4 font-['JetBrains_Mono'] text-xs text-neutral-400">12.4M / 4.1M</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-label bg-tertiary/10 text-tertiary">99.8%</span>
+</td>
+<td class="py-4 text-right font-['JetBrains_Mono']">$842.10</td>
+</tr>
+<tr class="border-t border-outline-variant/10 hover:bg-surface-bright transition-colors cursor-pointer group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-medium">Doc_Analyzer_Internal</span>
+</div>
+</td>
+<td class="py-4 font-['JetBrains_Mono'] text-xs">8,422</td>
+<td class="py-4 font-['JetBrains_Mono'] text-xs text-neutral-400">45.2M / 2.1M</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-label bg-tertiary/10 text-tertiary">100%</span>
+</td>
+<td class="py-4 text-right font-['JetBrains_Mono']">$512.24</td>
+</tr>
+<tr class="border-t border-outline-variant/10 hover:bg-surface-bright transition-colors cursor-pointer group">
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-error/50"></div>
+<span class="font-medium">Sandbox_Exploration</span>
+</div>
+</td>
+<td class="py-4 font-['JetBrains_Mono'] text-xs">1,240</td>
+<td class="py-4 font-['JetBrains_Mono'] text-xs text-neutral-400">540K / 210K</td>
+<td class="py-4">
+<span class="px-2 py-0.5 rounded text-[10px] font-label bg-error/10 text-error">74.2%</span>
+</td>
+<td class="py-4 text-right font-['JetBrains_Mono']">$12.98</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 4. Detailed Usage Log: Dense Table -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="px-6 py-3 bg-surface-container-high/50 flex items-center justify-between">
+<h3 class="text-[10px] font-label uppercase tracking-widest text-neutral-400">Atomic Request Stream</h3>
+<span class="text-[9px] font-['JetBrains_Mono'] text-primary animate-pulse">LIVE FEED ACTIVATED</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[9px] font-label text-neutral-600 uppercase tracking-widest border-b border-outline-variant/10">
+<th class="px-6 py-3">TIMESTAMP</th>
+<th class="px-6 py-3">REQUEST ID</th>
+<th class="px-6 py-3">APP</th>
+<th class="px-6 py-3">MODEL</th>
+<th class="px-6 py-3">LATENCY</th>
+<th class="px-6 py-3 text-right">COST (USD)</th>
+</tr>
+</thead>
+<tbody class="text-[11px] font-['JetBrains_Mono'] text-neutral-400">
+<tr class="hover:bg-surface-bright transition-colors border-b border-outline-variant/5">
+<td class="px-6 py-2 whitespace-nowrap">2023-11-24 14:22:01.042</td>
+<td class="px-6 py-2 text-primary-fixed-dim">req_8k2m...</td>
+<td class="px-6 py-2">Customer_Bot</td>
+<td class="px-6 py-2">claude-3-opus</td>
+<td class="px-6 py-2 text-tertiary">842ms</td>
+<td class="px-6 py-2 text-right text-on-surface">$0.00421</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors border-b border-outline-variant/5">
+<td class="px-6 py-2 whitespace-nowrap">2023-11-24 14:21:58.891</td>
+<td class="px-6 py-2 text-primary-fixed-dim">req_j3n1...</td>
+<td class="px-6 py-2">Doc_Analyzer</td>
+<td class="px-6 py-2">gpt-4-turbo</td>
+<td class="px-6 py-2 text-warning">1.4s</td>
+<td class="px-6 py-2 text-right text-on-surface">$0.00115</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors border-b border-outline-variant/5">
+<td class="px-6 py-2 whitespace-nowrap">2023-11-24 14:21:55.220</td>
+<td class="px-6 py-2 text-primary-fixed-dim">req_9plz...</td>
+<td class="px-6 py-2">Customer_Bot</td>
+<td class="px-6 py-2">gpt-3.5-turbo</td>
+<td class="px-6 py-2 text-tertiary">210ms</td>
+<td class="px-6 py-2 text-right text-on-surface">$0.00004</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-2 whitespace-nowrap">2023-11-24 14:21:50.001</td>
+<td class="px-6 py-2 text-primary-fixed-dim">req_q0xm...</td>
+<td class="px-6 py-2">Doc_Analyzer</td>
+<td class="px-6 py-2">gpt-4-turbo</td>
+<td class="px-6 py-2 text-tertiary">950ms</td>
+<td class="px-6 py-2 text-right text-on-surface">$0.00118</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-3 border-t border-outline-variant/10 flex justify-center">
+<button class="text-[10px] font-label text-neutral-500 hover:text-primary transition-colors flex items-center gap-1">
+                    LOAD MORE REQUEST DATA <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Contextual FAB for Exporting Reports (Only on Analytics pages) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label text-xs uppercase tracking-widest font-bold">Export Monthly Report</span>
+</button>
+</div>
+</body></html>

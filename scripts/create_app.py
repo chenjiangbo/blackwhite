@@ -4,9 +4,8 @@ import hashlib
 
 from app.core.config import get_settings
 from app.storage.db import create_engine_and_sessionmaker
-from app.storage.models import apps, audit_logs, jobs, usage_records  # noqa: F401
 from app.storage.models.apps import AppCredential
-from app.storage.models.base import Base
+from app.storage.schema import ensure_schema
 
 
 async def main() -> None:
@@ -19,8 +18,7 @@ async def main() -> None:
 
     settings = get_settings()
     engine, sessionmaker = create_engine_and_sessionmaker(settings.database_url)
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    await ensure_schema(engine)
 
     key_hash = hashlib.sha256(args.api_key.encode("utf-8")).hexdigest()
     async with sessionmaker() as session:

@@ -14,7 +14,12 @@ ERRORS = {
     "REQ_SCHEMA_VALIDATION_FAILED": ErrorCode("REQ_SCHEMA_VALIDATION_FAILED", 400, False),
     "AUTH_MISSING_CREDENTIALS": ErrorCode("AUTH_MISSING_CREDENTIALS", 401, False),
     "AUTH_INVALID_API_KEY": ErrorCode("AUTH_INVALID_API_KEY", 401, False),
+    "AUTH_INVALID_ADMIN_KEY": ErrorCode("AUTH_INVALID_ADMIN_KEY", 401, False),
     "AUTH_APP_DISABLED": ErrorCode("AUTH_APP_DISABLED", 403, False),
+    "APP_ALREADY_EXISTS": ErrorCode("APP_ALREADY_EXISTS", 409, False),
+    "APP_NOT_FOUND": ErrorCode("APP_NOT_FOUND", 404, False),
+    "MODEL_NOT_FOUND": ErrorCode("MODEL_NOT_FOUND", 404, False),
+    "MODEL_NOT_ALLOWED": ErrorCode("MODEL_NOT_ALLOWED", 403, False),
     "UPSTREAM_TIMEOUT": ErrorCode("UPSTREAM_TIMEOUT", 504, True),
     "UPSTREAM_UNAVAILABLE": ErrorCode("UPSTREAM_UNAVAILABLE", 503, True),
     "UPSTREAM_BAD_REQUEST": ErrorCode("UPSTREAM_BAD_REQUEST", 502, False),
@@ -50,4 +55,3 @@ def error_response_payload(error: AppError, request_id: str) -> dict[str, Any]:
             "details": error.details,
         }
     }
-

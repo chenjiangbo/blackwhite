@@ -8,6 +8,7 @@
 - job 异步执行
 - job 状态事件流
 - usage / token / cost 按应用归集
+- Gateway Console 管理后台 / 展示台 / 参考前端
 
 ## 版本基线
 
@@ -27,6 +28,9 @@
 
 ```env
 OPENROUTER_API_KEY=your_key
+ADMIN_API_KEY=your_admin_key
+CONSOLE_APP_ID=your_console_app_id
+CONSOLE_API_KEY=your_console_api_key
 ```
 
 说明：
@@ -55,10 +59,10 @@ docker compose run --rm ai-gateway python scripts/create_app.py \
   --api-key demo-app-key
 ```
 
-5. 启动网关
+5. 启动网关与 Console
 
 ```bash
-docker compose up -d ai-gateway
+docker compose up -d ai-gateway console
 ```
 
 6. 检查服务
@@ -66,7 +70,13 @@ docker compose up -d ai-gateway
 ```bash
 curl http://127.0.0.1:8080/v1/health
 curl http://127.0.0.1:8080/v1/ready
+curl http://127.0.0.1:3001/
 ```
+
+说明：
+
+- Gateway: `http://127.0.0.1:8080`
+- Console: `http://127.0.0.1:3001`
 
 ## 直接代理调用
 
@@ -163,10 +173,30 @@ curl http://127.0.0.1:8080/v1/usage \
 - `total_tokens`
 - `estimated_cost`
 
+## Console 代理接口
+
+Console 通过自己的服务端路由访问网关，不在浏览器里暴露网关密钥。
+
+已实现的主要 Console API：
+
+- `GET /api/admin/dashboard`
+- `GET /api/admin/apps`
+- `GET /api/admin/jobs`
+- `GET /api/admin/requests`
+- `GET /api/admin/logs`
+- `GET /api/admin/usage`
+- `POST /api/gateway/chat/completions`
+- `GET /api/gateway/models`
+- `POST /api/gateway/jobs`
+- `GET /api/gateway/jobs/{jobId}`
+- `GET /api/gateway/jobs/{jobId}/events`
+- `GET /api/gateway/jobs/{jobId}/result`
+
 ## 测试
 
 ```bash
 pytest -q
 python3 -m compileall app tests
 docker build -t blackwhite-ai-gateway:test .
+cd console && npm run lint && npm run build
 ```

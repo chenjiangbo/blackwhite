@@ -18,7 +18,7 @@ async def create_chat_job(
     auth_context = await auth_service.authenticate(request)
     request.state.auth_context = auth_context
     payload = await parse_json_body(request)
-    job = await job_service.create_job(auth_context, "chat_completions", payload)
+    job = await job_service.create_job(auth_context, request.state.request_id, "chat_completions", payload)
     return JSONResponse({"job_id": job.job_id, "status": job.status, "result_url": f"/jobs/{job.job_id}/result"})
 
 
@@ -31,7 +31,7 @@ async def create_responses_job(
     auth_context = await auth_service.authenticate(request)
     request.state.auth_context = auth_context
     payload = await parse_json_body(request)
-    job = await job_service.create_job(auth_context, "responses", payload)
+    job = await job_service.create_job(auth_context, request.state.request_id, "responses", payload)
     return JSONResponse({"job_id": job.job_id, "status": job.status, "result_url": f"/jobs/{job.job_id}/result"})
 
 

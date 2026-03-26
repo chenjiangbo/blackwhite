@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#393939",
+              "on-primary-container": "#f3f3ff",
+              "inverse-surface": "#e5e2e1",
+              "on-background": "#e5e2e1",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "secondary-fixed-dim": "#c8c6c6",
+              "surface-container-highest": "#353534",
+              "primary-fixed-dim": "#b4c5ff",
+              "on-primary-fixed": "#00174c",
+              "on-primary-fixed-variant": "#003da9",
+              "background": "#131313",
+              "on-secondary": "#303030",
+              "surface": "#131313",
+              "surface-tint": "#b4c5ff",
+              "on-error": "#690005",
+              "on-tertiary-container": "#ccfff4",
+              "on-tertiary-fixed": "#00201c",
+              "surface-dim": "#131313",
+              "inverse-on-surface": "#313030",
+              "on-surface-variant": "#c3c6d8",
+              "secondary-container": "#474747",
+              "surface-container-lowest": "#0e0e0e",
+              "on-secondary-container": "#b6b5b4",
+              "inverse-primary": "#0052dd",
+              "primary": "#b4c5ff",
+              "secondary": "#c8c6c6",
+              "primary-container": "#0f62fe",
+              "outline": "#8c90a2",
+              "error": "#ffb4ab",
+              "on-secondary-fixed": "#1b1c1c",
+              "surface-variant": "#353534",
+              "outline-variant": "#424656",
+              "surface-container-low": "#1c1b1b",
+              "tertiary-fixed-dim": "#73d8c7",
+              "secondary-fixed": "#e4e2e1",
+              "on-tertiary-fixed-variant": "#005047",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed-variant": "#474747",
+              "error-container": "#93000a",
+              "primary-fixed": "#dbe1ff",
+              "tertiary-container": "#007e71",
+              "tertiary-fixed": "#90f4e3",
+              "tertiary": "#73d8c7",
+              "on-tertiary": "#003731",
+              "on-primary": "#002979",
+              "surface-container": "#201f1f"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #353534;
+            border-radius: 10px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 z-40 h-screen w-64 bg-neutral-900/80 dark:bg-black/80 backdrop-blur-xl flex flex-col py-6 px-4">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-blue-300 dark:text-blue-200">AI Gateway</h1>
+<p class="font-['Inter'] font-medium text-xs tracking-tight text-neutral-500">Kinetic Obsidian Lab</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 font-['Inter'] font-medium text-sm tracking-tight hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 font-['Inter'] font-medium text-sm tracking-tight hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="Forum">forum</span>
+<span>Chat Playground</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 font-['Inter'] font-medium text-sm tracking-tight hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="work">work</span>
+<span>Jobs Center</span>
+</div>
+<!-- Active Tab: Requests Explorer -->
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blue-300 dark:text-blue-200 bg-neutral-800/50 font-semibold font-['Inter'] text-sm tracking-tight scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+<span>Requests Explorer</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 font-['Inter'] font-medium text-sm tracking-tight hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="stream">stream</span>
+<span>Stream Inspector</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 font-['Inter'] font-medium text-sm tracking-tight hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="list_alt">list_alt</span>
+<span>Logs &amp; Audit</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 font-['Inter'] font-medium text-sm tracking-tight hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 scale-98 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-lg" data-icon="payments">payments</span>
+<span>Usage &amp; Cost</span>
+</div>
+</nav>
+<div class="mt-auto pt-6 border-t border-neutral-800/50">
+<div class="flex items-center gap-3 px-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="Developer profile avatar with focused expression, soft studio lighting, high resolution portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgXVdH4pZfoDBhsw-ZWaQV4IUw70S0oklReeozq2ndEBcdviXkhML8stNyd_BSgdqGMeLN_kJr1TSJ1i7adaMbDcrafnCdR3XQvMaOFqS70JaQhGy0CBGO5HmXaFNvKT5o55ENHSXMhqCqYbEMVyLNvpzZVy7KXoh86DG_NM4MqOrk_usTpQ5-Tuzsk7x30B_nofhAqVwypaJ1m_Vc2oO6lXsDVcFUUiD3uJYH6GKhwzdSNhqdB2OGpRvQAHvs5p8XF2m7TIXC18I"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-neutral-200 truncate">vincenzo.ai</p>
+<p class="text-[10px] text-neutral-500 uppercase tracking-widest font-label">Pro Plan</p>
+</div>
+<span class="material-symbols-outlined text-neutral-500 cursor-pointer" data-icon="settings">settings</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 z-30 bg-neutral-900 dark:bg-neutral-950 flex justify-between items-center px-8 w-full border-b border-neutral-800/15">
+<div class="flex items-center gap-6">
+<div class="relative w-96 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border-none focus:ring-1 focus:ring-primary/30 rounded py-1.5 pl-10 pr-4 font-['JetBrains_Mono'] text-[10px] tracking-widest placeholder:text-neutral-600 text-on-surface" placeholder="SEARCH REQUEST ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex gap-6">
+<span class="text-neutral-500 font-['JetBrains_Mono'] text-xs uppercase tracking-widest cursor-pointer hover:text-blue-200 transition-colors">Last 1h</span>
+<span class="text-blue-300 dark:text-blue-200 border-b-2 border-blue-300 font-['JetBrains_Mono'] text-xs uppercase tracking-widest cursor-pointer">24h</span>
+<span class="text-neutral-500 font-['JetBrains_Mono'] text-xs uppercase tracking-widest cursor-pointer hover:text-blue-200 transition-colors">7d</span>
+<span class="text-neutral-500 font-['JetBrains_Mono'] text-xs uppercase tracking-widest cursor-pointer hover:text-blue-200 transition-colors">Custom</span>
+</div>
+<div class="h-4 w-px bg-neutral-800/50"></div>
+<div class="flex items-center gap-4 text-neutral-500">
+<span class="material-symbols-outlined cursor-pointer active:opacity-70 hover:text-blue-300 transition-colors" data-icon="refresh">refresh</span>
+<span class="material-symbols-outlined cursor-pointer active:opacity-70 hover:text-blue-300 transition-colors" data-icon="sensors">sensors</span>
+<span class="material-symbols-outlined cursor-pointer active:opacity-70 hover:text-blue-300 transition-colors" data-icon="settings">settings</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen bg-surface">
+<div class="p-8 max-w-[1600px] mx-auto">
+<!-- Filters Section -->
+<section class="mb-8 flex flex-wrap items-end gap-4">
+<div class="flex-1 min-w-[200px] space-y-2">
+<label class="block font-label text-[10px] text-neutral-500 tracking-widest uppercase">Application</label>
+<div class="relative">
+<select class="w-full bg-surface-container-high border-none rounded py-2 px-3 text-sm font-medium appearance-none focus:ring-1 focus:ring-primary/20">
+<option>All Applications</option>
+<option>Production-API-Gateway</option>
+<option>Staging-Sandbox</option>
+<option>Internal-Tooling</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex-1 min-w-[200px] space-y-2">
+<label class="block font-label text-[10px] text-neutral-500 tracking-widest uppercase">Provider / Model</label>
+<div class="relative">
+<select class="w-full bg-surface-container-high border-none rounded py-2 px-3 text-sm font-medium appearance-none focus:ring-1 focus:ring-primary/20">
+<option>All Models</option>
+<option>GPT-4o (OpenAI)</option>
+<option>Claude 3.5 Sonnet (Anthropic)</option>
+<option>Llama 3 70B (Groq)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex-1 min-w-[200px] space-y-2">
+<label class="block font-label text-[10px] text-neutral-500 tracking-widest uppercase">Endpoint Status</label>
+<div class="flex gap-2">
+<button class="bg-surface-container-high px-4 py-2 rounded text-xs font-semibold text-tertiary">200 OK</button>
+<button class="bg-surface-container-high px-4 py-2 rounded text-xs font-semibold text-error/60">4XX ERR</button>
+<button class="bg-surface-container-high px-4 py-2 rounded text-xs font-semibold text-error/60">5XX ERR</button>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded text-sm font-semibold flex items-center gap-2 hover:shadow-[0_0_15px_rgba(180,197,255,0.3)] transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    Apply Filters
+                </button>
+</section>
+<!-- Requests List Table -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-2xl">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 font-label text-[10px] tracking-widest text-neutral-500 uppercase">
+<th class="px-6 py-4">Request ID</th>
+<th class="px-6 py-4">Application</th>
+<th class="px-6 py-4">Model &amp; Path</th>
+<th class="px-6 py-4">Latency</th>
+<th class="px-6 py-4 text-center">Status</th>
+<th class="px-6 py-4 text-right">Timestamp</th>
+</tr>
+</thead>
+<tbody class="font-['JetBrains_Mono'] text-[11px]">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-bright cursor-pointer transition-colors border-b border-outline-variant/5">
+<td class="px-6 py-4 text-primary font-medium">req_8k92m1n3x</td>
+<td class="px-6 py-4 text-neutral-300">production-web-app</td>
+<td class="px-6 py-4">
+<span class="block text-on-surface">openai/gpt-4o</span>
+<span class="text-[9px] text-neutral-500">v1/chat/completions</span>
+</td>
+<td class="px-6 py-4 text-neutral-400">432ms</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-bold border border-tertiary/20">200 OK</span>
+</td>
+<td class="px-6 py-4 text-right text-neutral-500">2024-05-24 14:22:01</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-bright cursor-pointer transition-colors bg-surface border-b border-outline-variant/5">
+<td class="px-6 py-4 text-primary font-medium">req_1z55l9p0o</td>
+<td class="px-6 py-4 text-neutral-300">internal-dashboard</td>
+<td class="px-6 py-4">
+<span class="block text-on-surface">anthropic/claude-3-sonnet</span>
+<span class="text-[9px] text-neutral-500">v1/messages</span>
+</td>
+<td class="px-6 py-4 text-neutral-400">1.2s</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-bold border border-tertiary/20">200 OK</span>
+</td>
+<td class="px-6 py-4 text-right text-neutral-500">2024-05-24 14:21:58</td>
+</tr>
+<!-- Row 3 - Error State -->
+<tr class="group hover:bg-surface-bright cursor-pointer transition-colors border-b border-outline-variant/5">
+<td class="px-6 py-4 text-primary font-medium">req_9q44v2r8p</td>
+<td class="px-6 py-4 text-neutral-300">mobile-client-ios</td>
+<td class="px-6 py-4">
+<span class="block text-on-surface">mistral/mistral-large</span>
+<span class="text-[9px] text-neutral-500">v1/chat/completions</span>
+</td>
+<td class="px-6 py-4 text-neutral-400">12ms</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error/10 text-error text-[9px] font-bold border border-error/20">429 RATE</span>
+</td>
+<td class="px-6 py-4 text-right text-neutral-500">2024-05-24 14:21:45</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-bright cursor-pointer transition-colors bg-surface border-b border-outline-variant/5">
+<td class="px-6 py-4 text-primary font-medium">req_2m88j3k1y</td>
+<td class="px-6 py-4 text-neutral-300">production-web-app</td>
+<td class="px-6 py-4">
+<span class="block text-on-surface">openai/gpt-4o</span>
+<span class="text-[9px] text-neutral-500">v1/embeddings</span>
+</td>
+<td class="px-6 py-4 text-neutral-400">189ms</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-bold border border-tertiary/20">200 OK</span>
+</td>
+<td class="px-6 py-4 text-right text-neutral-500">2024-05-24 14:21:30</td>
+</tr>
+<!-- Row 5 -->
+<tr class="group hover:bg-surface-bright cursor-pointer transition-colors border-b border-outline-variant/5">
+<td class="px-6 py-4 text-primary font-medium">req_4p00u6v2q</td>
+<td class="px-6 py-4 text-neutral-300">data-pipeline-v2</td>
+<td class="px-6 py-4">
+<span class="block text-on-surface">meta/llama-3-70b</span>
+<span class="text-[9px] text-neutral-500">v1/chat/completions</span>
+</td>
+<td class="px-6 py-4 text-neutral-400">2.4s</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-bold border border-tertiary/20">200 OK</span>
+</td>
+<td class="px-6 py-4 text-right text-neutral-500">2024-05-24 14:21:12</td>
+</tr>
+<!-- Row 6 -->
+<tr class="group hover:bg-surface-bright cursor-pointer transition-colors bg-surface border-b border-outline-variant/5">
+<td class="px-6 py-4 text-primary font-medium">req_7w11s4t9z</td>
+<td class="px-6 py-4 text-neutral-300">production-web-app</td>
+<td class="px-6 py-4">
+<span class="block text-on-surface">openai/gpt-3.5-turbo</span>
+<span class="text-[9px] text-neutral-500">v1/chat/completions</span>
+</td>
+<td class="px-6 py-4 text-neutral-400">312ms</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary text-[9px] font-bold border border-tertiary/20">200 OK</span>
+</td>
+<td class="px-6 py-4 text-right text-neutral-500">2024-05-24 14:20:55</td>
+</tr>
+</tbody>
+</table>
+<div class="p-4 bg-surface-container-high/30 flex items-center justify-between font-label text-[10px] tracking-widest text-neutral-500">
+<span>SHOWING 1-25 OF 12,482 REQUESTS</span>
+<div class="flex gap-4">
+<button class="hover:text-primary transition-colors">PREVIOUS</button>
+<button class="hover:text-primary transition-colors">NEXT</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Details Side Drawer (Active State) -->
+<aside class="fixed right-0 top-0 h-screen w-[500px] z-50 bg-neutral-900/90 glass-panel border-l border-neutral-800/30 flex flex-col shadow-2xl">
+<!-- Drawer Header -->
+<div class="p-6 border-t-2 border-primary">
+<div class="flex items-center justify-between mb-4">
+<h2 class="headline-sm font-semibold text-primary">Request Details</h2>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-neutral-500" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<div>
+<p class="font-label text-[10px] text-neutral-500 uppercase tracking-widest">Request ID</p>
+<p class="font-['JetBrains_Mono'] text-sm text-on-surface">req_8k92m1n3x</p>
+</div>
+<div class="h-8 w-px bg-neutral-800"></div>
+<div>
+<p class="font-label text-[10px] text-neutral-500 uppercase tracking-widest">Model</p>
+<p class="font-['JetBrains_Mono'] text-sm text-on-surface">gpt-4o</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-6 py-4 custom-scrollbar space-y-8">
+<!-- Usage Summary Bento -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/10">
+<p class="font-label text-[9px] text-neutral-500 uppercase mb-1">Tokens</p>
+<p class="font-['JetBrains_Mono'] text-lg text-tertiary">1,240</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/10">
+<p class="font-label text-[9px] text-neutral-500 uppercase mb-1">Cost</p>
+<p class="font-['JetBrains_Mono'] text-lg text-on-surface">$0.0062</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded border border-outline-variant/10">
+<p class="font-label text-[9px] text-neutral-500 uppercase mb-1">Latency</p>
+<p class="font-['JetBrains_Mono'] text-lg text-on-surface">432ms</p>
+</div>
+</div>
+<!-- Raw Request Payload -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<p class="font-label text-[10px] text-neutral-500 uppercase tracking-widest">Raw Request Payload</p>
+<button class="text-primary text-[10px] font-bold uppercase hover:underline">Copy JSON</button>
+</div>
+<div class="bg-surface-container-lowest rounded p-4 border border-outline-variant/5">
+<pre class="font-['JetBrains_Mono'] text-xs text-secondary-fixed-dim leading-relaxed overflow-x-auto">{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Analyze the log stream..."
+    }
+  ],
+  "temperature": 0.7,
+  "max_tokens": 2048,
+  "stream": false
+}</pre>
+</div>
+</div>
+<!-- Raw Response Payload -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<p class="font-label text-[10px] text-neutral-500 uppercase tracking-widest">Raw Response Payload</p>
+<button class="text-primary text-[10px] font-bold uppercase hover:underline">Copy JSON</button>
+</div>
+<div class="bg-surface-container-lowest rounded p-4 border border-outline-variant/5">
+<pre class="font-['JetBrains_Mono'] text-xs text-secondary-fixed-dim leading-relaxed overflow-x-auto">{
+  "id": "chatcmpl-9Xy5...",
+  "object": "chat.completion",
+  "created": 1716560521,
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Analysis complete. Detected..."
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 420,
+    "completion_tokens": 820,
+    "total_tokens": 1240
+  }
+}</pre>
+</div>
+</div>
+<!-- Response Headers -->
+<div class="space-y-2 pb-10">
+<p class="font-label text-[10px] text-neutral-500 uppercase tracking-widest">Response Headers</p>
+<div class="bg-surface-container-lowest rounded divide-y divide-outline-variant/10 border border-outline-variant/5">
+<div class="flex justify-between p-2 font-['JetBrains_Mono'] text-[10px]">
+<span class="text-neutral-500">x-ratelimit-remaining</span>
+<span class="text-on-surface">49,998</span>
+</div>
+<div class="flex justify-between p-2 font-['JetBrains_Mono'] text-[10px]">
+<span class="text-neutral-500">x-request-id</span>
+<span class="text-on-surface">req_8k92m1n3x</span>
+</div>
+<div class="flex justify-between p-2 font-['JetBrains_Mono'] text-[10px]">
+<span class="text-neutral-500">cache-control</span>
+<span class="text-on-surface">no-cache</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action -->
+<div class="p-6 bg-surface-container-high/50 border-t border-neutral-800/50">
+<button class="w-full bg-surface-bright border border-outline-variant/20 hover:border-primary/50 text-on-surface py-3 rounded font-semibold flex items-center justify-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+                Copy as cURL
+            </button>
+</div>
+</aside>
+</body></html>

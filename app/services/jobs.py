@@ -10,6 +10,7 @@ from app.core.logging import get_logger
 from app.core.utils import json_dumps, new_job_id, utcnow
 from app.services.auth import AuthContext
 from app.services.costs import CostService
+from app.services.models import ModelCatalogService
 from app.storage.models.jobs import Job
 from app.storage.redis import RedisStore
 from app.storage.repositories.audit_logs import AuditLogRepository
@@ -53,6 +54,7 @@ class JobService:
         redis_store: RedisStore,
         openrouter_client: OpenRouterClient,
         cost_service: CostService,
+        model_catalog_service: ModelCatalogService,
     ) -> None:
         self._settings = settings
         self._job_repository = job_repository
@@ -61,6 +63,7 @@ class JobService:
         self._redis_store = redis_store
         self._openrouter_client = openrouter_client
         self._cost_service = cost_service
+        self._model_catalog_service = model_catalog_service
         self._tasks: dict[str, asyncio.Task[Any]] = {}
 
     async def shutdown(self) -> None:
@@ -70,9 +73,16 @@ class JobService:
             with contextlib.suppress(asyncio.CancelledError):
                 await task
 
-    async def create_job(self, auth_context: AuthContext, endpoint_type: str, payload: dict[str, Any]) -> PublicJob:
+    async def create_job(
+        self,
+        auth_context: AuthContext,
+        request_id: str,
+        endpoint_type: str,
+        payload: dict[str, Any],
+    ) -> PublicJob:
         if payload.get("stream") is True:
             raise AppError("REQ_SCHEMA_VALIDATION_FAILED", "Job endpoints do not accept stream=true")
+        await self._model_catalog_service.assert_model_allowed(payload.get("model"))
 
         job_id = new_job_id()
         job = await self._job_repository.create(
@@ -86,6 +96,17 @@ class JobService:
         )
         await self._redis_store.set_job_status(job_id, "queued", "queued")
         await self._redis_store.publish_event(job_id, "status", {"status": "queued", "stage": "queued"})
+        await self._audit_repository.create(
+            job_id=job_id,
+            event_type="job_created",
+            payload={
+                "request_id": request_id,
+                "job_id": job_id,
+                "app_id": auth_context.app_id,
+                "endpoint_type": endpoint_type,
+                "request_payload": payload if self._settings.save_request_payloads else None,
+            },
+        )
         task = asyncio.create_task(self._run_job(job_id, endpoint_type, payload), name=job_id)
         self._tasks[job_id] = task
         return PublicJob(
@@ -185,7 +206,16 @@ class JobService:
                 estimated_cost=usage_payload["estimated_cost"],
                 raw_usage=usage_payload,
             )
-            await self._audit_repository.create(job_id=job_id, event_type="job_succeeded", payload={"endpoint_type": endpoint_type})
+            await self._audit_repository.create(
+                job_id=job_id,
+                event_type="job_succeeded",
+                payload={
+                    "job_id": job_id,
+                    "endpoint_type": endpoint_type,
+                    "usage": usage_payload,
+                    "model": usage_payload["model"],
+                },
+            )
             await self._redis_store.set_job_status(job_id, "succeeded", "completed")
             await self._redis_store.publish_event(job_id, "status", {"status": "running", "stage": "streaming_output"})
             await self._redis_store.publish_event(job_id, "status", {"status": "running", "stage": "finalizing"})
@@ -195,15 +225,26 @@ class JobService:
             await self._job_repository.mark_canceled(job_id)
             await self._redis_store.set_job_status(job_id, "canceled", "canceled")
             await self._redis_store.publish_event(job_id, "status", {"status": "canceled", "stage": "canceled"})
+            await self._audit_repository.create(job_id=job_id, event_type="job_canceled", payload={"job_id": job_id})
             raise
         except AppError as exc:
             await self._job_repository.mark_failed(job_id, {"code": exc.code, "message": exc.message, "details": exc.details})
             await self._redis_store.set_job_status(job_id, "failed", "failed")
             await self._redis_store.publish_event(job_id, "error", {"code": exc.code, "message": exc.message})
+            await self._audit_repository.create(
+                job_id=job_id,
+                event_type="job_failed",
+                payload={"job_id": job_id, "code": exc.code, "message": exc.message, "details": exc.details},
+            )
         except Exception as exc:
             logger.exception("job_failed", job_id=job_id)
             await self._job_repository.mark_failed(job_id, {"code": "INTERNAL_UNKNOWN_ERROR", "message": str(exc)})
             await self._redis_store.set_job_status(job_id, "failed", "failed")
             await self._redis_store.publish_event(job_id, "error", {"code": "INTERNAL_UNKNOWN_ERROR", "message": "Job failed"})
+            await self._audit_repository.create(
+                job_id=job_id,
+                event_type="job_failed",
+                payload={"job_id": job_id, "code": "INTERNAL_UNKNOWN_ERROR", "message": str(exc)},
+            )
         finally:
             self._tasks.pop(job_id, None)

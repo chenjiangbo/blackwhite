@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
+from app.api.routes.admin import router as admin_router
 from app.api.routes.health import router as health_router
 from app.api.routes.jobs import router as jobs_router
 from app.api.routes.proxy import router as proxy_router
@@ -40,6 +41,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="BlackWhite AI Gateway", lifespan=lifespan)
 app.add_middleware(RequestContextMiddleware)
 app.include_router(health_router)
+app.include_router(admin_router)
 app.include_router(proxy_router)
 app.include_router(jobs_router)
 app.include_router(usage_router)

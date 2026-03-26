@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#e5e2e1",
+              "inverse-on-surface": "#313030",
+              "inverse-primary": "#0052dd",
+              "on-primary-container": "#f3f3ff",
+              "surface-container": "#201f1f",
+              "surface-bright": "#393939",
+              "on-error-container": "#ffdad6",
+              "secondary-fixed": "#e4e2e1",
+              "secondary-fixed-dim": "#c8c6c6",
+              "surface-container-highest": "#353534",
+              "tertiary-container": "#007e71",
+              "surface-container-low": "#1c1b1b",
+              "on-secondary": "#303030",
+              "error": "#ffb4ab",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "on-tertiary": "#003731",
+              "inverse-surface": "#e5e2e1",
+              "surface": "#131313",
+              "primary-fixed": "#dbe1ff",
+              "on-secondary-fixed": "#1b1c1c",
+              "on-tertiary-container": "#ccfff4",
+              "background": "#131313",
+              "secondary": "#c8c6c6",
+              "on-tertiary-fixed-variant": "#005047",
+              "tertiary-fixed": "#90f4e3",
+              "surface-tint": "#b4c5ff",
+              "primary-fixed-dim": "#b4c5ff",
+              "primary": "#b4c5ff",
+              "on-secondary-container": "#b6b5b4",
+              "tertiary-fixed-dim": "#73d8c7",
+              "secondary-container": "#474747",
+              "primary-container": "#0f62fe",
+              "on-secondary-fixed-variant": "#474747",
+              "outline": "#8c90a2",
+              "on-tertiary-fixed": "#00201c",
+              "tertiary": "#73d8c7",
+              "surface-variant": "#353534",
+              "surface-container-lowest": "#0e0e0e",
+              "on-primary-fixed-variant": "#003da9",
+              "outline-variant": "#424656",
+              "on-surface-variant": "#c3c6d8",
+              "on-primary": "#002979",
+              "surface-dim": "#131313",
+              "on-primary-fixed": "#00174c",
+              "error-container": "#93000a",
+              "on-error": "#690005"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(28, 27, 27, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        .code-block {
+            scrollbar-width: thin;
+            scrollbar-color: #424656 #0e0e0e;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            left: 0;
+            width: 3px;
+            height: 1.5rem;
+            background-color: #b4c5ff;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-neutral-900/80 dark:bg-black/80 backdrop-blur-xl flex flex-col py-6 px-4">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-blue-300 dark:text-blue-200">AI Gateway</h1>
+<p class="text-[10px] font-label uppercase tracking-widest text-neutral-500">Kinetic Obsidian Lab</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto pr-2 custom-scrollbar">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">forum</span> Chat Playground
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">work</span> Jobs Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">search</span> Requests Explorer
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">stream</span> Stream Inspector
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">list_alt</span> Logs &amp; Audit
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">payments</span> Usage &amp; Cost
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">key</span> Apps &amp; API Keys
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 rounded scale-98 active:scale-95 transition-transform font-['Inter'] font-medium text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined text-lg">memory</span> Providers &amp; Models
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-blue-300 dark:text-blue-200 bg-neutral-800/50 font-semibold rounded scale-98 active:scale-95 transition-transform font-['Inter'] text-sm tracking-tight relative" href="#">
+<div class="active-tab-indicator"></div>
+<span class="material-symbols-outlined text-lg">menu_book</span> Recipes &amp; Docs
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-neutral-800/50">
+<div class="flex items-center gap-3 px-2">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="close-up portrait of a professional developer with a focused expression in a dimly lit studio with blue ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvwaEnZ_NdK51fsR1iX95hjvBIdP9yS1L_5CgQs49cwyl0OAFvA3Aidm5n1cxlcyInvxL9sby6P4T02Elxj5w8i0PITPQ0W0Q5bv5b1-4duNS-rJ0xQLHiUHkNRhYUJPz2scv4YiXDTUaANkUP437Fsy7ImhUdnjyLgGfFiDTMhsWvT-tNmVolZ_5yJHAbl8qp7-m3Rh15z_W7b-xnv3v-gANwWxsLZkySowgpa2myn3-nqXQJwZ33zansFqHBS4SeXXlBun7r8iY"/>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold truncate text-on-surface">Developer Profile</p>
+<p class="text-xs text-neutral-500 truncate">Tier: Enterprise</p>
+</div>
+<span class="material-symbols-outlined text-neutral-500 cursor-pointer">settings</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 left-64 h-16 z-30 bg-neutral-900 dark:bg-neutral-950 flex justify-between items-center px-8 w-full border-b border-neutral-800/15">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">search</span>
+<input class="bg-surface-container-lowest border-none rounded-sm pl-10 pr-4 py-1.5 text-[10px] font-label tracking-widest text-on-surface-variant focus:ring-1 focus:ring-primary w-64" placeholder="SEARCH RECIPES..." type="text"/>
+</div>
+<nav class="flex items-center gap-6 font-['JetBrains_Mono'] text-xs uppercase tracking-widest">
+<a class="text-neutral-500 dark:text-neutral-400 hover:text-blue-200 transition-colors" href="#">Last 1h</a>
+<a class="text-neutral-500 dark:text-neutral-400 hover:text-blue-200 transition-colors" href="#">24h</a>
+<a class="text-neutral-500 dark:text-neutral-400 hover:text-blue-200 transition-colors" href="#">7d</a>
+<a class="text-blue-300 dark:text-blue-200 border-b-2 border-blue-300 pb-1" href="#">Custom</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-300 hover:text-blue-100 transition-colors cursor-pointer active:opacity-70">refresh</button>
+<button class="material-symbols-outlined text-blue-300 hover:text-blue-100 transition-colors cursor-pointer active:opacity-70">sensors</button>
+<button class="material-symbols-outlined text-blue-300 hover:text-blue-100 transition-colors cursor-pointer active:opacity-70">settings</button>
+<div class="h-6 w-[1px] bg-neutral-800"></div>
+<span class="text-[10px] font-label tracking-widest text-neutral-500">v2.4.1-STABLE</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<section class="mb-16">
+<div class="inline-flex items-center px-2 py-1 bg-primary-container/10 border border-primary/20 rounded-sm mb-4">
+<span class="material-symbols-outlined text-primary text-xs mr-2" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-[10px] font-label text-primary tracking-[0.2em] uppercase">Documentation Hub</span>
+</div>
+<h1 class="text-5xl font-headline font-light tracking-tighter mb-4 text-on-background">Recipes &amp; <span class="text-primary italic">Developer Guides</span></h1>
+<p class="text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    Deploy, monitor, and scale AI workloads with precision. Our obsidian-grade gateway ensures zero-latency routing and deep-packet inspection of model traffic.
+                </p>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Navigation Anchor Sidebar (Internal) -->
+<nav class="lg:col-span-3 space-y-8 sticky top-32 h-fit hidden lg:block">
+<div>
+<h4 class="text-[10px] font-label tracking-widest text-neutral-500 uppercase mb-4">Getting Started</h4>
+<ul class="space-y-3 text-sm font-medium">
+<li><a class="text-primary flex items-center gap-2" href="#quick-start">Quick Start <span class="w-1 h-1 rounded-full bg-primary"></span></a></li>
+<li><a class="text-neutral-400 hover:text-on-surface transition-colors" href="#authentication">Authentication</a></li>
+<li><a class="text-neutral-400 hover:text-on-surface transition-colors" href="#base-urls">Base URLs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[10px] font-label tracking-widest text-neutral-500 uppercase mb-4">Core Recipes</h4>
+<ul class="space-y-3 text-sm font-medium">
+<li><a class="text-neutral-400 hover:text-on-surface transition-colors" href="#streaming">Streaming Example</a></li>
+<li><a class="text-neutral-400 hover:text-on-surface transition-colors" href="#jobs-example">Batch Jobs Example</a></li>
+<li><a class="text-neutral-400 hover:text-on-surface transition-colors" href="#caching">Semantic Caching</a></li>
+<li><a class="text-neutral-400 hover:text-on-surface transition-colors" href="#failover">Model Failover</a></li>
+</ul>
+</div>
+</nav>
+<!-- Content Area -->
+<div class="lg:col-span-9 space-y-24">
+<!-- Quick Start Section -->
+<section id="quick-start">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-8 h-[1px] bg-primary/30"></span>
+<h2 class="text-2xl font-headline font-semibold text-on-background tracking-tight">Quick Start</h2>
+</div>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                            Initialize your first gateway instance. This request routes through our obsidian proxy, adding automatic retries and semantic logging.
+                        </p>
+<!-- Code Component -->
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/15 shadow-2xl">
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-500/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-amber-500/20"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-500/20"></div>
+</div>
+<span class="text-[10px] font-label text-neutral-500 uppercase tracking-widest ml-4">Terminal — cURL</span>
+</div>
+<button class="flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded text-[10px] font-label text-on-surface hover:bg-surface-bright transition-colors group">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+                                    COPY CODE
+                                </button>
+</div>
+<div class="p-6 font-['JetBrains_Mono'] text-sm leading-7 overflow-x-auto code-block bg-[#0e0e0e]">
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">1</span>
+<span class="text-on-surface"><span class="text-tertiary">curl</span> -X POST https://gateway.kinetic.ai/v1/chat/completions \</span>
+</div>
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">2</span>
+<span class="text-on-surface">  -H <span class="text-primary-fixed-dim">"Authorization: Bearer $KINETIC_API_KEY"</span> \</span>
+</div>
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">3</span>
+<span class="text-on-surface">  -H <span class="text-primary-fixed-dim">"Content-Type: application/json"</span> \</span>
+</div>
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">4</span>
+<span class="text-on-surface">  -d <span class="text-secondary-fixed-dim">'{</span></span>
+</div>
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">5</span>
+<span class="text-on-surface"> <span class="text-primary-fixed-dim">"model"</span>: <span class="text-tertiary-fixed-dim">"gpt-4-turbo"</span>,</span>
+</div>
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">6</span>
+<span class="text-on-surface"> <span class="text-primary-fixed-dim">"messages"</span>: [{"role": "user", "content": "Hello Obsidian!"}]</span>
+</div>
+<div class="flex gap-4">
+<span class="text-neutral-700 select-none">7</span>
+<span class="text-on-surface"> <span class="text-secondary-fixed-dim">}'</span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Streaming Section -->
+<section id="streaming">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-8 h-[1px] bg-tertiary/30"></span>
+<h2 class="text-2xl font-headline font-semibold text-on-background tracking-tight">Streaming Example</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+<div class="p-6 bg-surface-container rounded-xl border-l-4 border-tertiary/40">
+<h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-lg">bolt</span>
+                                    Real-time Events
+                                </h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Enable server-sent events (SSE) by setting the stream parameter to true. Our gateway maintains the connection and provides per-token latency metrics.
+                                </p>
+</div>
+<div class="p-6 bg-surface-container rounded-xl border-l-4 border-primary/40">
+<h3 class="text-sm font-semibold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">monitoring</span>
+                                    Stream Inspection
+                                </h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    View live token throughput in the <a class="text-primary underline decoration-primary/30" href="#">Stream Inspector</a> tab while this request is active.
+                                </p>
+</div>
+</div>
+<!-- Multi-Language Code Block -->
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/15">
+<div class="flex items-center justify-between px-4 bg-surface-container-low border-b border-outline-variant/10">
+<div class="flex">
+<button class="px-6 py-3 border-b-2 border-primary text-primary text-[10px] font-label tracking-widest uppercase">Python</button>
+<button class="px-6 py-3 text-neutral-500 hover:text-neutral-300 text-[10px] font-label tracking-widest uppercase transition-colors">Node.js</button>
+<button class="px-6 py-3 text-neutral-500 hover:text-neutral-300 text-[10px] font-label tracking-widest uppercase transition-colors">Go</button>
+</div>
+<span class="material-symbols-outlined text-neutral-500 text-lg cursor-pointer hover:text-on-surface">download</span>
+</div>
+<div class="p-6 font-['JetBrains_Mono'] text-sm leading-7 bg-[#0e0e0e]">
+<div class="text-neutral-500 italic mb-4"># pip install kinetic-sdk</div>
+<span class="text-secondary-fixed-dim">from</span> kinetic <span class="text-secondary-fixed-dim">import</span> Gateway<br/>
+<br/>
+                                client = Gateway(api_key=<span class="text-primary-fixed-dim">"K_LAB_123"</span>)<br/>
+<br/>
+                                stream = client.chat.stream(<br/>
+                                    model=<span class="text-tertiary-fixed-dim">"claude-3-opus"</span>,<br/>
+                                    messages=[{<span class="text-primary-fixed-dim">"role"</span>: <span class="text-primary-fixed-dim">"user"</span>, <span class="text-primary-fixed-dim">"content"</span>: <span class="text-primary-fixed-dim">"Stream this."</span>}]<br/>
+                                )<br/>
+<br/>
+<span class="text-secondary-fixed-dim">for</span> chunk <span class="text-secondary-fixed-dim">in</span> stream:<br/>
+                                    <span class="text-tertiary">print</span>(chunk.delta, end=<span class="text-primary-fixed-dim">""</span>, flush=<span class="text-secondary-fixed-dim">True</span>)
+                            </div>
+</div>
+</section>
+<!-- Jobs Example Section -->
+<section id="jobs-example">
+<div class="flex items-center gap-4 mb-6">
+<span class="w-8 h-[1px] bg-amber-500/30"></span>
+<h2 class="text-2xl font-headline font-semibold text-on-background tracking-tight">Batch Jobs Example</h2>
+</div>
+<div class="mb-8">
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                                For non-critical workloads, use our asynchronous Jobs API. This saves up to 50% in costs by utilizing off-peak computing resources.
+                            </p>
+<div class="relative group">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent rounded-xl pointer-events-none"></div>
+<div class="p-8 glass-panel rounded-xl border border-outline-variant/20">
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="flex-1">
+<div class="text-[10px] font-label text-amber-500 tracking-[0.2em] uppercase mb-2">Architectural Note</div>
+<h4 class="text-lg font-semibold mb-3">Deferred Execution Pipeline</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                                When you submit a job, it's placed in a high-durability queue. Our scheduler monitors provider health and executes when pricing and reliability are optimal.
+                                            </p>
+<div class="mt-6 flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="text-[10px] font-label text-neutral-400">99.99% Reliability</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-label text-neutral-400">Auto-Scaling</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-64 bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/10">
+<div class="text-[10px] font-label text-neutral-500 mb-3">JOB STATUS SCHEMA</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-mono">
+<span class="text-neutral-500">status:</span>
+<span class="text-amber-500">"QUEUED"</span>
+</div>
+<div class="flex justify-between text-[11px] font-mono">
+<span class="text-neutral-500">progress:</span>
+<span class="text-on-surface">0.00%</span>
+</div>
+<div class="flex justify-between text-[11px] font-mono">
+<span class="text-neutral-500">worker_id:</span>
+<span class="text-primary">"K-882-QX"</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/15">
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-neutral-500">javascript</span>
+<span class="text-[10px] font-label text-neutral-500 uppercase tracking-widest">create-job.js</span>
+</div>
+</div>
+<div class="p-6 font-['JetBrains_Mono'] text-sm leading-7 bg-[#0e0e0e] overflow-x-auto code-block">
+<span class="text-secondary-fixed-dim">const</span> job = <span class="text-secondary-fixed-dim">await</span> kinetic.jobs.create({<br/>
+                                    provider: <span class="text-tertiary-fixed-dim">"openai"</span>,<br/>
+                                    input_file: <span class="text-primary-fixed-dim">"s3://bucket/data-001.jsonl"</span>,<br/>
+                                    priority: <span class="text-tertiary-fixed-dim">"batch-offpeak"</span>,<br/>
+                                    webhook: <span class="text-primary-fixed-dim">"https://app.io/v1/webhooks/jobs"</span><br/>
+                                });<br/>
+<br/>
+<span class="text-tertiary">console</span>.log(<span class="text-primary-fixed-dim">`Job deployed: ${job.id}`</span>);
+                            </div>
+</div>
+</section>
+<!-- Footer Help -->
+<footer class="pt-12 border-t border-outline-variant/15">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="group cursor-pointer">
+<h5 class="text-sm font-semibold text-on-background mb-2 group-hover:text-primary transition-colors">Developer Forum</h5>
+<p class="text-xs text-on-surface-variant">Join 5,000+ AI engineers discussing gateway patterns.</p>
+</div>
+<div class="group cursor-pointer">
+<h5 class="text-sm font-semibold text-on-background mb-2 group-hover:text-primary transition-colors">API Reference</h5>
+<p class="text-xs text-on-surface-variant">Deep dive into every parameter and header option.</p>
+</div>
+<div class="group cursor-pointer">
+<h5 class="text-sm font-semibold text-on-background mb-2 group-hover:text-primary transition-colors">Support Lab</h5>
+<p class="text-xs text-on-surface-variant">Connect with our systems architects for custom builds.</p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for appropriate screens) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary rounded-full shadow-2xl flex items-center justify-center text-on-primary hover:scale-105 active:scale-95 transition-all group z-50">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">help_center</span>
+<div class="absolute bottom-full right-0 mb-4 bg-surface-container-highest px-4 py-2 rounded shadow-xl text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none font-label uppercase tracking-widest text-on-surface">
+            Ask AI Assistant
+        </div>
+</button>
+</body></html>

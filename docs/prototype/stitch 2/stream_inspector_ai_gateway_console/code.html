@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#e5e2e1",
+              "inverse-on-surface": "#313030",
+              "inverse-primary": "#0052dd",
+              "on-primary-container": "#f3f3ff",
+              "surface-container": "#201f1f",
+              "surface-bright": "#393939",
+              "on-error-container": "#ffdad6",
+              "secondary-fixed": "#e4e2e1",
+              "secondary-fixed-dim": "#c8c6c6",
+              "surface-container-highest": "#353534",
+              "tertiary-container": "#007e71",
+              "surface-container-low": "#1c1b1b",
+              "on-secondary": "#303030",
+              "error": "#ffb4ab",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "on-tertiary": "#003731",
+              "inverse-surface": "#e5e2e1",
+              "surface": "#131313",
+              "primary-fixed": "#dbe1ff",
+              "on-secondary-fixed": "#1b1c1c",
+              "on-tertiary-container": "#ccfff4",
+              "background": "#131313",
+              "secondary": "#c8c6c6",
+              "on-tertiary-fixed-variant": "#005047",
+              "tertiary-fixed": "#90f4e3",
+              "surface-tint": "#b4c5ff",
+              "primary-fixed-dim": "#b4c5ff",
+              "primary": "#b4c5ff",
+              "on-secondary-container": "#b6b5b4",
+              "tertiary-fixed-dim": "#73d8c7",
+              "secondary-container": "#474747",
+              "primary-container": "#0f62fe",
+              "on-secondary-fixed-variant": "#474747",
+              "outline": "#8c90a2",
+              "on-tertiary-fixed": "#00201c",
+              "tertiary": "#73d8c7",
+              "surface-variant": "#353534",
+              "surface-container-lowest": "#0e0e0e",
+              "on-primary-fixed-variant": "#003da9",
+              "outline-variant": "#424656",
+              "on-surface-variant": "#c3c6d8",
+              "on-primary": "#002979",
+              "surface-dim": "#131313",
+              "on-primary-fixed": "#00174c",
+              "error-container": "#93000a",
+              "on-error": "#690005"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #424656;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #b4c5ff;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-neutral-900/80 dark:bg-black/80 backdrop-blur-xl flex flex-col py-6 px-4">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-blue-300 dark:text-blue-200">AI Gateway</h1>
+<p class="font-['Inter'] font-medium text-sm tracking-tight text-neutral-500">Kinetic Obsidian Lab</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Chat Playground</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Jobs Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Requests Explorer</span>
+</a>
+<!-- Active Navigation State for Stream Inspector -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-blue-300 dark:text-blue-200 bg-neutral-800/50 font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="stream">stream</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Stream Inspector</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Logs &amp; Audit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Usage &amp; Cost</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Apps &amp; API Keys</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Providers &amp; Models</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-200 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Recipes &amp; Docs</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 px-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<img alt="Developer Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a tech professional in a dark studio setting with soft blue rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlg979F5Zf15bSEIGxLU0k-NMUdCrw-4H5CFZCnDvrllUipahWiMfYM3T2TTzExIWtoy1HbQeH3WnmsCZIdZ-ipAzr1UbpHuyxqIA37c0Hw2Wk8TlBl5ep1vp7GyjPZ9LVMvHAVlLLbA5XODOZ7eD7OIUQLEdfixyKRMGFPpK-JBzBlOyqxZOTyhg-svJd-UpMfbaNqDBOwlbIfkuj5XMD74kHur5_4Nhe5qJpcviHZe7WDXcYpsXGoU4SLtri-VVj8GqWMyz-v2w"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-neutral-500 font-label">v4.2.0-stable</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 left-64 h-16 z-30 bg-neutral-900 dark:bg-neutral-950 border-b border-neutral-800/15 flex justify-between items-center px-8 w-full">
+<div class="flex items-center gap-6">
+<div class="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded border border-outline-variant/15 w-64">
+<span class="material-symbols-outlined text-neutral-500 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none text-xs focus:ring-0 text-on-surface placeholder:text-neutral-600 w-full ml-2" placeholder="Filter session ID..." type="text"/>
+</div>
+<nav class="flex gap-4">
+<span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-neutral-500 cursor-pointer hover:text-blue-200 transition-colors">Last 1h</span>
+<span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-blue-300 border-b-2 border-blue-300 cursor-pointer">24h</span>
+<span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-neutral-500 cursor-pointer hover:text-blue-200 transition-colors">7d</span>
+<span class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-neutral-500 cursor-pointer hover:text-blue-200 transition-colors">Custom</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-300 cursor-pointer active:opacity-70" data-icon="refresh">refresh</button>
+<button class="material-symbols-outlined text-neutral-500 cursor-pointer active:opacity-70" data-icon="sensors">sensors</button>
+<button class="material-symbols-outlined text-neutral-500 cursor-pointer active:opacity-70" data-icon="settings">settings</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface-container-lowest flex flex-col">
+<!-- Header Metrics Bar -->
+<section class="grid grid-cols-4 gap-px bg-outline-variant/15 p-px">
+<div class="bg-surface p-6">
+<p class="font-label text-xs text-neutral-500 uppercase tracking-widest mb-1">Active Streams</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-headline font-light tracking-tight text-on-surface">1,204</span>
+<span class="text-tertiary text-xs font-label mb-1.5">+12.4%</span>
+</div>
+</div>
+<div class="bg-surface p-6">
+<p class="font-label text-xs text-neutral-500 uppercase tracking-widest mb-1">Avg TTFT</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-headline font-light tracking-tight text-on-surface">142<span class="text-lg">ms</span></span>
+<span class="text-error text-xs font-label mb-1.5">+18ms</span>
+</div>
+</div>
+<div class="bg-surface p-6">
+<p class="font-label text-xs text-neutral-500 uppercase tracking-widest mb-1">Throughput</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-headline font-light tracking-tight text-on-surface">42.8<span class="text-lg">kb/s</span></span>
+<span class="text-tertiary text-xs font-label mb-1.5">Stable</span>
+</div>
+</div>
+<div class="bg-surface p-6">
+<p class="font-label text-xs text-neutral-500 uppercase tracking-widest mb-1">Error Rate</p>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-headline font-light tracking-tight text-on-surface">0.02<span class="text-lg">%</span></span>
+<span class="text-tertiary text-xs font-label mb-1.5">-0.01%</span>
+</div>
+</div>
+</section>
+<!-- Dynamic Work Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Session List Sidebar (Asymmetric) -->
+<aside class="w-80 bg-surface border-r border-outline-variant/10 flex flex-col">
+<div class="p-4 border-b border-outline-variant/10 flex items-center justify-between">
+<span class="font-label text-xs uppercase tracking-tighter text-neutral-400">Live Sessions</span>
+<span class="flex h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Session Items -->
+<div class="p-4 bg-surface-bright/20 border-l-2 border-primary cursor-pointer">
+<div class="flex justify-between mb-1">
+<span class="font-mono text-xs text-primary">ses_9a24_ff12</span>
+<span class="font-label text-[10px] text-neutral-500">2s ago</span>
+</div>
+<p class="text-sm font-medium truncate mb-2">gpt-4-turbo-preview</p>
+<div class="flex gap-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-neutral-500" data-icon="timer">timer</span>
+<span class="font-label text-[10px] text-neutral-400">12.4s</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-neutral-500" data-icon="database">database</span>
+<span class="font-label text-[10px] text-neutral-400">4.2MB</span>
+</div>
+</div>
+</div>
+<!-- Inactive items -->
+<div class="p-4 hover:bg-surface-bright/10 transition-colors border-l-2 border-transparent cursor-pointer">
+<div class="flex justify-between mb-1">
+<span class="font-mono text-xs text-neutral-500">ses_7x11_00a1</span>
+<span class="font-label text-[10px] text-neutral-500">14m ago</span>
+</div>
+<p class="text-sm font-medium truncate mb-2">claude-3-opus-2024</p>
+<div class="flex gap-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-neutral-500" data-icon="timer">timer</span>
+<span class="font-label text-[10px] text-neutral-400">45.1s</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-neutral-500" data-icon="database">database</span>
+<span class="font-label text-[10px] text-neutral-400">1.8MB</span>
+</div>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-bright/10 transition-colors border-l-2 border-transparent cursor-pointer">
+<div class="flex justify-between mb-1">
+<span class="font-mono text-xs text-neutral-500">ses_bb90_ee42</span>
+<span class="font-label text-[10px] text-neutral-500">1h ago</span>
+</div>
+<p class="text-sm font-medium truncate mb-2">mistral-large-latest</p>
+<div class="flex gap-3">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-neutral-500" data-icon="timer">timer</span>
+<span class="font-label text-[10px] text-neutral-400">8.2s</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-neutral-500" data-icon="database">database</span>
+<span class="font-label text-[10px] text-neutral-400">0.4MB</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Detailed Analysis Section -->
+<div class="flex-1 flex flex-col p-8 overflow-y-auto custom-scrollbar">
+<!-- Header Info -->
+<div class="flex justify-between items-start mb-10">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<h2 class="text-2xl font-headline font-semibold">ses_9a24_ff12</h2>
+<span class="px-2 py-0.5 rounded bg-tertiary/10 text-tertiary font-label text-[10px] uppercase border border-tertiary/20">Streaming Active</span>
+</div>
+<p class="text-neutral-500 text-sm max-w-xl">Analysis of SSE stream generated by <span class="text-on-surface font-mono">gpt-4-turbo-preview</span>. High-density chunk visualization enabled.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-high hover:bg-surface-bright px-4 py-2 rounded text-xs font-medium flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Export Logs
+                        </button>
+<button class="bg-primary-container text-on-primary-container hover:shadow-[0_0_15px_rgba(180,197,255,0.3)] px-4 py-2 rounded text-xs font-medium flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="replay">replay</span>
+                            Replay Stream
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<!-- Latency Timeline -->
+<div class="col-span-8 bg-surface-container p-6 rounded-lg border border-outline-variant/10">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label text-xs uppercase text-neutral-400 tracking-widest">Latency Spectrum</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label text-[10px] text-neutral-500">TTFT</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label text-[10px] text-neutral-500">Chunk Delay</span>
+</div>
+</div>
+</div>
+<!-- Visualization Placeholder -->
+<div class="h-40 flex items-end gap-1">
+<div class="flex-1 bg-primary/20 h-full rounded-t-sm hover:bg-primary/40 transition-colors relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-highest px-2 py-1 rounded text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity">112ms</div>
+</div>
+<div class="flex-1 bg-tertiary/20 h-2/3 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/2 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-3/4 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/3 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-4/5 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-2/3 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/2 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/4 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/3 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/2 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-4/5 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-full rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-2/3 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-3/4 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+<div class="flex-1 bg-tertiary/20 h-1/2 rounded-t-sm hover:bg-tertiary/40 transition-colors"></div>
+</div>
+</div>
+<!-- Meta Column -->
+<div class="col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-surface-container p-6 rounded-lg border border-outline-variant/10">
+<h3 class="font-label text-xs uppercase text-neutral-400 tracking-widest mb-4">Total Tokens</h3>
+<p class="text-4xl font-headline font-light text-on-surface">12,402</p>
+<div class="mt-4 flex flex-col gap-1">
+<div class="flex justify-between text-[10px] font-label text-neutral-500 uppercase">
+<span>Usage Efficiency</span>
+<span>98%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[98%]"></div>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-surface-container p-6 rounded-lg border border-outline-variant/10">
+<h3 class="font-label text-xs uppercase text-neutral-400 tracking-widest mb-4">Session Cost</h3>
+<p class="text-4xl font-headline font-light text-on-surface">$0.182</p>
+<p class="text-[10px] font-label text-neutral-500 mt-2 uppercase">Estimated based on API Tier 3</p>
+</div>
+</div>
+</div>
+<!-- Event Log & Raw Viewer -->
+<div class="grid grid-cols-12 gap-6 flex-1 min-h-[400px]">
+<!-- Event Timeline -->
+<div class="col-span-5 bg-surface-container rounded-lg border border-outline-variant/10 overflow-hidden flex flex-col">
+<div class="p-4 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-label text-xs uppercase text-neutral-400 tracking-widest">Event Timeline</h3>
+<span class="material-symbols-outlined text-neutral-500 text-sm cursor-pointer" data-icon="filter_list">filter_list</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-2">
+<div class="space-y-1">
+<!-- Timeline Event -->
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">0.0s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shadow-[0_0_8px_rgba(180,197,255,0.4)]"></div>
+<div>
+<p class="text-xs font-semibold text-primary">connection_established</p>
+<p class="text-[10px] text-neutral-500">Handshake completed successfully</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">0.1s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5"></div>
+<div>
+<p class="text-xs font-semibold text-blue-300">request_sent</p>
+<p class="text-[10px] text-neutral-500">Payload: 2.4kb compressed</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">0.3s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary mt-1.5"></div>
+<div>
+<p class="text-xs font-semibold text-tertiary">first_token_received</p>
+<p class="text-[10px] text-neutral-500">Latency: 112ms</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">0.4s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-neutral-600 mt-1.5"></div>
+<div>
+<p class="text-xs font-semibold text-neutral-400">chunk_received</p>
+<p class="text-[10px] text-neutral-500">Buffer size: 450 bytes</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">0.6s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-neutral-600 mt-1.5"></div>
+<div>
+<p class="text-xs font-semibold text-neutral-400">chunk_received</p>
+<p class="text-[10px] text-neutral-500">Buffer size: 212 bytes</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">0.8s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-neutral-600 mt-1.5"></div>
+<div>
+<p class="text-xs font-semibold text-neutral-400">chunk_received</p>
+<p class="text-[10px] text-neutral-500">Buffer size: 1.1kb</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 rounded hover:bg-surface-bright/20 cursor-pointer group">
+<div class="mt-1 font-mono text-[10px] text-neutral-600">1.2s</div>
+<div class="w-1.5 h-1.5 rounded-full bg-neutral-600 mt-1.5"></div>
+<div>
+<p class="text-xs font-semibold text-neutral-400">chunk_received</p>
+<p class="text-[10px] text-neutral-500">Buffer size: 56 bytes</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Raw Stream Viewer -->
+<div class="col-span-7 bg-surface-container-lowest rounded-lg border border-outline-variant/15 flex flex-col">
+<div class="p-3 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-low">
+<div class="flex gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-warning/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+</div>
+<span class="font-label text-[10px] text-neutral-500 uppercase tracking-widest">raw_event_stream.log</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[14px] text-neutral-500 cursor-pointer" data-icon="content_copy">content_copy</span>
+<span class="material-symbols-outlined text-[14px] text-neutral-500 cursor-pointer" data-icon="fullscreen">fullscreen</span>
+</div>
+</div>
+<div class="flex-1 p-4 font-mono text-xs leading-relaxed overflow-y-auto custom-scrollbar text-neutral-400">
+<p class="text-tertiary mb-1">event: message</p>
+<p class="mb-4">data: {"id": "chatcmpl-92Y", "object": "chat.completion.chunk", "created": 1710523412, "model": "gpt-4-turbo-preview", "choices": [{"index": 0, "delta": {"role": "assistant", "content": ""}, "logprobs": null, "finish_reason": null}]}</p>
+<p class="text-tertiary mb-1">event: message</p>
+<p class="mb-4">data: {"id": "chatcmpl-92Y", "object": "chat.completion.chunk", "created": 1710523412, "model": "gpt-4-turbo-preview", "choices": [{"index": 0, "delta": {"content": "The"}, "logprobs": null, "finish_reason": null}]}</p>
+<p class="text-tertiary mb-1">event: message</p>
+<p class="mb-4">data: {"id": "chatcmpl-92Y", "object": "chat.completion.chunk", "created": 1710523412, "model": "gpt-4-turbo-preview", "choices": [{"index": 0, "delta": {"content": " quantum"}, "logprobs": null, "finish_reason": null}]}</p>
+<p class="text-tertiary mb-1">event: message</p>
+<p class="mb-4">data: {"id": "chatcmpl-92Y", "object": "chat.completion.chunk", "created": 1710523412, "model": "gpt-4-turbo-preview", "choices": [{"index": 0, "delta": {"content": " field"}, "logprobs": null, "finish_reason": null}]}</p>
+<p class="text-tertiary mb-1">event: message</p>
+<p class="mb-4">data: {"id": "chatcmpl-92Y", "object": "chat.completion.chunk", "created": 1710523413, "model": "gpt-4-turbo-preview", "choices": [{"index": 0, "delta": {"content": " is"}, "logprobs": null, "finish_reason": null}]}</p>
+<div class="flex items-center gap-2 mt-4 text-primary animate-pulse">
+<span class="w-1.5 h-4 bg-primary"></span>
+<span class="font-label text-[10px] tracking-widest uppercase">Awaiting next chunk...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Toast Notification (Experimental) -->
+<div class="fixed bottom-8 right-8 z-50 glass-panel bg-surface-container-highest/80 border border-outline-variant/20 px-4 py-3 rounded-lg shadow-2xl flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="cloud_sync" style="font-variation-settings: 'FILL' 1;">cloud_sync</span>
+<div>
+<p class="text-xs font-semibold">Node Status: Optimized</p>
+<p class="text-[10px] text-neutral-500">Load balancer routing via Frankfurt (DE)</p>
+</div>
+<span class="material-symbols-outlined text-neutral-600 text-sm cursor-pointer hover:text-on-surface ml-2" data-icon="close">close</span>
+</div>
+</body></html>

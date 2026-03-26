@@ -3,6 +3,8 @@
 __pycache__
 .venv
 .env
+console/node_modules
+console/.next
 docs/.DS_Store
 *.pyc
 *.pyo
@@ -10,4 +12,3 @@ docs/.DS_Store
 dist
 build
 .DS_Store
-

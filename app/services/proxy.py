@@ -1,5 +1,6 @@
 import asyncio
 import json
+import time
 from dataclasses import dataclass
 from typing import Any, AsyncIterator
 
@@ -11,6 +12,7 @@ from app.core.errors import AppError
 from app.core.utils import json_dumps
 from app.services.auth import AuthContext
 from app.services.costs import CostService
+from app.services.models import ModelCatalogService
 from app.storage.repositories.audit_logs import AuditLogRepository
 from app.storage.repositories.usage_records import UsageRecordRepository
 
@@ -30,24 +32,30 @@ class ProxyService:
         usage_repository: UsageRecordRepository,
         audit_repository: AuditLogRepository,
         cost_service: CostService,
+        model_catalog_service: ModelCatalogService,
     ) -> None:
         self._settings = settings
         self._openrouter_client = openrouter_client
         self._usage_repository = usage_repository
         self._audit_repository = audit_repository
         self._cost_service = cost_service
+        self._model_catalog_service = model_catalog_service
 
     async def forward_json(
         self,
         auth_context: AuthContext,
+        request_id: str,
         endpoint_type: str,
         path: str,
         payload: dict[str, Any],
         forwarded_headers: dict[str, str],
     ) -> ProxyResult:
+        await self._model_catalog_service.assert_model_allowed(payload.get("model"))
         body = json_dumps(payload).encode("utf-8")
+        started_at = time.perf_counter()
         response = await self._openrouter_client.forward(path, body, forwarded_headers)
-        await self._record_proxy_exchange(auth_context, endpoint_type, response)
+        latency_ms = int((time.perf_counter() - started_at) * 1000)
+        await self._record_proxy_exchange(auth_context, request_id, endpoint_type, payload, response, latency_ms)
         return ProxyResult(
             status_code=response.status_code,
             headers={"content-type": response.headers.get("content-type", "application/json")},
@@ -57,12 +65,15 @@ class ProxyService:
     async def stream(
         self,
         auth_context: AuthContext,
+        request_id: str,
         endpoint_type: str,
         path: str,
         payload: dict[str, Any],
         forwarded_headers: dict[str, str],
     ) -> tuple[httpx.Response, AsyncIterator[bytes]]:
+        await self._model_catalog_service.assert_model_allowed(payload.get("model"))
         body = json_dumps(payload).encode("utf-8")
+        started_at = time.perf_counter()
         upstream_stream = await self._openrouter_client.stream(path, body, forwarded_headers)
 
         async def stream_iter() -> AsyncIterator[bytes]:
@@ -88,9 +99,12 @@ class ProxyService:
                 asyncio.create_task(
                     self._finalize_stream(
                         auth_context=auth_context,
+                        request_id=request_id,
                         endpoint_type=endpoint_type,
+                        request_payload=payload if self._settings.save_request_payloads else None,
                         upstream_stream=upstream_stream,
                         usage_payload=usage_payload,
+                        latency_ms=int((time.perf_counter() - started_at) * 1000),
                     )
                 )
 
@@ -99,9 +113,12 @@ class ProxyService:
     async def _finalize_stream(
         self,
         auth_context: AuthContext,
+        request_id: str,
         endpoint_type: str,
+        request_payload: dict[str, Any] | None,
         upstream_stream: httpx.Response,
         usage_payload: dict[str, Any] | None,
+        latency_ms: int,
     ) -> None:
         await upstream_stream.aclose()
         if usage_payload is not None:
@@ -120,13 +137,25 @@ class ProxyService:
             job_id=None,
             event_type="proxy_stream_completed",
             payload={
+                "request_id": request_id,
                 "app_id": auth_context.app_id,
                 "endpoint_type": endpoint_type,
                 "status_code": upstream_stream.status_code,
+                "latency_ms": latency_ms,
+                "request_payload": request_payload,
+                "usage": usage_payload,
             },
         )
 
-    async def _record_proxy_exchange(self, auth_context: AuthContext, endpoint_type: str, response: httpx.Response) -> None:
+    async def _record_proxy_exchange(
+        self,
+        auth_context: AuthContext,
+        request_id: str,
+        endpoint_type: str,
+        request_payload: dict[str, Any],
+        response: httpx.Response,
+        latency_ms: int,
+    ) -> None:
         payload: dict[str, Any]
         try:
             payload = response.json()
@@ -149,7 +178,17 @@ class ProxyService:
         await self._audit_repository.create(
             job_id=None,
             event_type="proxy_request_completed",
-            payload={"app_id": auth_context.app_id, "endpoint_type": endpoint_type, "status_code": response.status_code},
+            payload={
+                "request_id": request_id,
+                "app_id": auth_context.app_id,
+                "endpoint_type": endpoint_type,
+                "status_code": response.status_code,
+                "latency_ms": latency_ms,
+                "request_payload": request_payload if self._settings.save_request_payloads else None,
+                "response_payload": payload if self._settings.save_response_payloads else None,
+                "usage": usage_payload if response.status_code < 400 else None,
+                "model": payload.get("model"),
+            },
         )
 
     def _extract_usage_from_sse_bytes(

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     app_name: str = Field(alias="APP_NAME")
     app_port: int = Field(alias="APP_PORT")
     log_level: str = Field(alias="LOG_LEVEL")
+    admin_api_key: str = Field(alias="ADMIN_API_KEY")
 
     openrouter_api_key: str = Field(alias="OPENROUTER_API_KEY")
     openrouter_base_url: str = Field(alias="OPENROUTER_BASE_URL")
@@ -29,6 +30,11 @@ class Settings(BaseSettings):
     save_response_payloads: bool = Field(alias="SAVE_RESPONSE_PAYLOADS")
     max_request_body_bytes: int = Field(alias="MAX_REQUEST_BODY_BYTES")
     job_result_ttl_seconds: int = Field(alias="JOB_RESULT_TTL_SECONDS")
+    retention_cleanup_enabled: bool = Field(alias="RETENTION_CLEANUP_ENABLED")
+    retention_cleanup_interval_hours: int = Field(alias="RETENTION_CLEANUP_INTERVAL_HOURS")
+    retention_audit_log_days: int = Field(alias="RETENTION_AUDIT_LOG_DAYS")
+    retention_job_days: int = Field(alias="RETENTION_JOB_DAYS")
+    retention_usage_days: int = Field(alias="RETENTION_USAGE_DAYS")
 
 
 @lru_cache(maxsize=1)

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#393939",
+              "on-primary-container": "#f3f3ff",
+              "inverse-surface": "#e5e2e1",
+              "on-background": "#e5e2e1",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "secondary-fixed-dim": "#c8c6c6",
+              "surface-container-highest": "#353534",
+              "primary-fixed-dim": "#b4c5ff",
+              "on-primary-fixed": "#00174c",
+              "on-primary-fixed-variant": "#003da9",
+              "background": "#131313",
+              "on-secondary": "#303030",
+              "surface": "#131313",
+              "surface-tint": "#b4c5ff",
+              "on-error": "#690005",
+              "on-tertiary-container": "#ccfff4",
+              "on-tertiary-fixed": "#00201c",
+              "surface-dim": "#131313",
+              "inverse-on-surface": "#313030",
+              "on-surface-variant": "#c3c6d8",
+              "secondary-container": "#474747",
+              "surface-container-lowest": "#0e0e0e",
+              "on-secondary-container": "#b6b5b4",
+              "inverse-primary": "#0052dd",
+              "primary": "#b4c5ff",
+              "secondary": "#c8c6c6",
+              "primary-container": "#0f62fe",
+              "outline": "#8c90a2",
+              "error": "#ffb4ab",
+              "on-secondary-fixed": "#1b1c1c",
+              "surface-variant": "#353534",
+              "outline-variant": "#424656",
+              "surface-container-low": "#1c1b1b",
+              "tertiary-fixed-dim": "#73d8c7",
+              "secondary-fixed": "#e4e2e1",
+              "on-tertiary-fixed-variant": "#005047",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed-variant": "#474747",
+              "error-container": "#93000a",
+              "primary-fixed": "#dbe1ff",
+              "tertiary-container": "#007e71",
+              "tertiary-fixed": "#90f4e3",
+              "tertiary": "#73d8c7",
+              "on-tertiary": "#003731",
+              "on-primary": "#002979",
+              "surface-container": "#201f1f"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(42, 42, 42, 0.8);
+            backdrop-filter: blur(24px);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #424656; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-neutral-900/80 dark:bg-black/80 backdrop-blur-xl flex flex-col py-6 px-4">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-blue-300 dark:text-blue-200">AI Gateway</h1>
+<p class="text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500">Kinetic Obsidian Lab</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Chat Playground</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-blue-300 dark:text-blue-200 bg-neutral-800/50 font-semibold transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">work</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Jobs Center</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Requests Explorer</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">stream</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Stream Inspector</span>
+</a>
+<div class="pt-4 pb-2 px-3">
+<span class="text-[10px] font-label uppercase tracking-widest text-neutral-600">Infrastructure</span>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Logs &amp; Audit</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Usage &amp; Cost</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">key</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Apps &amp; API Keys</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:bg-neutral-800/30 hover:text-neutral-200 transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span class="font-['Inter'] font-medium text-sm tracking-tight">Providers &amp; Models</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-neutral-800/50">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded bg-primary/20 flex items-center justify-center">
+<img alt="Developer Profile" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0mUxWaJaO7s_KXgdZWezn-nv14PVtrsV1U1L9IbmFacLaxXm9oE60iNd5aEOc28aBOn6FRI_adgT23-IVyNaPuVTFcMEzlshJS5Yu3HOJ423l0MNkG5kVrAjT5Jpd5gsel242YCFWV_Y2ZhDOadIbPQu63EOIBQaY-WLHZ7eemNjlFDPnQ1o0Ur3AiBT61dF8jPWOfYAwJ_u5ETl2JYSowM75nGNgX5j7j5z2yxRebsEsZ_rlZxHq8sJRgNhwyF-kJLEuPMiKpKs"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-semibold truncate text-on-surface">Admin Console</p>
+<p class="text-[10px] text-neutral-500 truncate">v4.12.0-stable</p>
+</div>
+<span class="material-symbols-outlined text-neutral-500 text-sm">settings</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 z-30 bg-neutral-900 dark:bg-neutral-950 border-b border-neutral-800/15 flex justify-between items-center px-8 w-full">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-lg">search</span>
+<input class="bg-surface-container-lowest border border-outline-variant/15 rounded px-10 py-1.5 text-[10px] font-['JetBrains_Mono'] tracking-widest text-on-surface focus:outline-none focus:border-primary/50 w-64 transition-all" placeholder="SEARCH JOBS..." type="text"/>
+</div>
+<nav class="flex items-center gap-6">
+<a class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-neutral-500 hover:text-blue-200 transition-colors" href="#">Last 1h</a>
+<a class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-blue-300 border-b-2 border-blue-300 py-1" href="#">24h</a>
+<a class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-neutral-500 hover:text-blue-200 transition-colors" href="#">7d</a>
+<a class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-neutral-500 hover:text-blue-200 transition-colors" href="#">Custom</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-neutral-500 hover:text-blue-200 transition-colors cursor-pointer active:opacity-70">refresh</button>
+<button class="material-symbols-outlined text-neutral-500 hover:text-blue-200 transition-colors cursor-pointer active:opacity-70">sensors</button>
+<button class="material-symbols-outlined text-neutral-500 hover:text-blue-200 transition-colors cursor-pointer active:opacity-70">settings</button>
+<div class="h-8 w-[1px] bg-neutral-800/50 mx-2"></div>
+<button class="bg-primary-container hover:bg-primary-container/90 text-on-primary-container px-4 py-1.5 rounded text-[10px] font-label uppercase tracking-widest flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Job
+            </button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface flex flex-col">
+<!-- Dashboard Header / Sub-actions -->
+<div class="px-8 py-6 flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Jobs Center</h2>
+<p class="text-sm text-on-surface-variant font-medium">Monitoring <span class="text-primary">1,204</span> asynchronous processing tasks</p>
+</div>
+<div class="flex gap-3">
+<div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded gap-3">
+<span class="text-[10px] font-label text-neutral-500 uppercase">Filter:</span>
+<select class="bg-transparent border-none text-[10px] font-label uppercase tracking-widest p-0 focus:ring-0 cursor-pointer">
+<option>All Apps</option>
+<option>DeepScale AI</option>
+<option>NeuroFlow</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded gap-3">
+<span class="text-[10px] font-label text-neutral-500 uppercase">Status:</span>
+<select class="bg-transparent border-none text-[10px] font-label uppercase tracking-widest p-0 focus:ring-0 cursor-pointer">
+<option>Any Status</option>
+<option>Running</option>
+<option>Failed</option>
+<option>Queued</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex-1 px-8 pb-8 flex gap-6 overflow-hidden">
+<!-- Table Section -->
+<div class="flex-1 bg-surface-container rounded-xl overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-separate border-spacing-0">
+<thead class="bg-surface-container-high/50 sticky top-0 z-10">
+<tr>
+<th class="px-6 py-4 text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500">Job ID</th>
+<th class="px-6 py-4 text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500">App / Model</th>
+<th class="px-6 py-4 text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500">Endpoint</th>
+<th class="px-6 py-4 text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500">Status</th>
+<th class="px-6 py-4 text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500 text-right">Created</th>
+<th class="px-6 py-4 text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500 text-right">Elapsed</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1: Active -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer group bg-surface-bright/20 border-l-2 border-primary">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-['JetBrains_Mono'] text-xs text-primary">#job-49210</span>
+<span class="material-symbols-outlined text-xs text-neutral-600 opacity-0 group-hover:opacity-100 transition-opacity">content_copy</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">DeepScale AI</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500 uppercase">gpt-4o-extra-long</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-['JetBrains_Mono'] bg-surface-container-highest px-2 py-0.5 rounded text-secondary">/v1/batch/process</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2 py-1 rounded bg-tertiary/10 border border-tertiary/20 gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></div>
+<span class="text-[10px] font-label uppercase tracking-widest text-tertiary">Running</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-400">14:02:44.22</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-primary">4m 12s</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-['JetBrains_Mono'] text-xs text-neutral-400">#job-49209</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">NeuroFlow</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500 uppercase">claude-3-opus</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-['JetBrains_Mono'] bg-surface-container-highest px-2 py-0.5 rounded text-secondary">/v1/summarize</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2 py-1 rounded bg-neutral-800 border border-neutral-700 gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-neutral-400"></div>
+<span class="text-[10px] font-label uppercase tracking-widest text-neutral-400">Succeeded</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-400">13:58:12.01</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">1m 02s</span>
+</td>
+</tr>
+<!-- Row 3: Failed -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-['JetBrains_Mono'] text-xs text-neutral-400">#job-49208</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">Legacy Core</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500 uppercase">text-davinci-003</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-['JetBrains_Mono'] bg-surface-container-highest px-2 py-0.5 rounded text-secondary">/v1/completions</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2 py-1 rounded bg-error/10 border border-error/20 gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+<span class="text-[10px] font-label uppercase tracking-widest text-error">Failed</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-400">13:44:00.15</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">12s</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors cursor-pointer group bg-surface-container-low/30">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="font-['JetBrains_Mono'] text-xs text-neutral-400">#job-49207</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold">DeepScale AI</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500 uppercase">gpt-4o-extra-long</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-['JetBrains_Mono'] bg-surface-container-highest px-2 py-0.5 rounded text-secondary">/v1/batch/process</span>
+</td>
+<td class="px-6 py-4">
+<div class="inline-flex items-center px-2 py-1 rounded bg-secondary-container/50 border border-outline-variant/20 gap-2">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></div>
+<span class="text-[10px] font-label uppercase tracking-widest text-secondary-fixed-dim">Queued</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-400">13:40:22.90</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">--</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Info -->
+<div class="mt-auto px-6 py-4 border-t border-outline-variant/10 flex justify-between items-center bg-surface-container-high/20">
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">SHOWING 1-25 OF 1,204 ENTRIES</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded border border-primary/50 bg-primary/10 flex items-center justify-center text-primary text-[10px] font-['JetBrains_Mono']">1</button>
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-surface-bright transition-colors text-[10px] font-['JetBrains_Mono']">2</button>
+<button class="w-8 h-8 rounded border border-outline-variant/20 flex items-center justify-center hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detail Drawer (Simulated Sidebar) -->
+<div class="w-[440px] glass-panel border-l border-primary/10 flex flex-col shadow-2xl overflow-hidden rounded-xl">
+<div class="h-1 bg-primary w-full shadow-[0_-4px_10px_rgba(180,197,255,0.5)]"></div>
+<div class="px-6 py-6 border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[10px] font-label uppercase tracking-widest text-primary mb-1 block">Active Inspection</span>
+<h3 class="headline-sm font-semibold tracking-tight">job-49210</h3>
+</div>
+<button class="material-symbols-outlined text-neutral-500 hover:text-on-surface">close</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/5">
+<p class="text-[10px] font-label uppercase text-neutral-500 mb-1">Duration</p>
+<p class="font-['JetBrains_Mono'] text-xs">04:12.831</p>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/5">
+<p class="text-[10px] font-label uppercase text-neutral-500 mb-1">Memory</p>
+<p class="font-['JetBrains_Mono'] text-xs">1,024 MB</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-6 py-4 space-y-8">
+<!-- Timeline Section -->
+<section>
+<h4 class="text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500 mb-6">Job Timeline</h4>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant/20">
+<!-- Event 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-[22px] h-[22px] bg-tertiary rounded-full border-4 border-surface ring-1 ring-tertiary/30"></div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="text-xs font-semibold">Processing Shard 4/12</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">14:06:56</span>
+</div>
+<p class="text-[11px] text-on-surface-variant">Model inference started on dedicated node cluster p3.8xlarge.</p>
+<div class="mt-2 h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/3"></div>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="relative pl-8">
+<div class="absolute left-[5px] top-[10px] w-3 h-3 bg-surface-container-highest border border-outline-variant/20 rounded-full"></div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="text-xs font-medium text-neutral-300">Handshake Complete</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">14:02:46</span>
+</div>
+<p class="text-[11px] text-neutral-500">Authentication token verified. Payload validation passed.</p>
+</div>
+<!-- Event 3 -->
+<div class="relative pl-8">
+<div class="absolute left-[5px] top-[10px] w-3 h-3 bg-surface-container-highest border border-outline-variant/20 rounded-full"></div>
+<div class="flex justify-between items-baseline mb-1">
+<span class="text-xs font-medium text-neutral-300">Request Queued</span>
+<span class="text-[10px] font-['JetBrains_Mono'] text-neutral-500">14:02:44</span>
+</div>
+<p class="text-[11px] text-neutral-500">Received by API Gateway. Placed in high-priority queue.</p>
+</div>
+</div>
+</section>
+<!-- Code / Payload Viewer -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h4 class="text-[10px] font-label uppercase tracking-[0.2em] text-neutral-500">Raw Payload</h4>
+<div class="flex bg-surface-container-highest p-0.5 rounded">
+<button class="px-2 py-1 text-[9px] font-label uppercase tracking-widest bg-surface-bright rounded shadow-sm">Request</button>
+<button class="px-2 py-1 text-[9px] font-label uppercase tracking-widest text-neutral-500">Response</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg font-['JetBrains_Mono'] text-[11px] leading-relaxed border border-outline-variant/10 text-on-surface-variant overflow-x-auto">
+<pre><code>{
+  <span class="text-primary">"model"</span>: <span class="text-tertiary">"gpt-4o-extra-long"</span>,
+  <span class="text-primary">"input"</span>: {
+    <span class="text-primary">"type"</span>: <span class="text-tertiary">"batch_processing"</span>,
+    <span class="text-primary">"shards"</span>: 12,
+    <span class="text-primary">"priority"</span>: 1,
+    <span class="text-primary">"data_source"</span>: <span class="text-tertiary">"s3://kinetic-lab/raw/2024-05.parquet"</span>
+  },
+  <span class="text-primary">"callback_url"</span>: <span class="text-tertiary">"https://webhook.site/eb5..."</span>
+}</code></pre>
+</div>
+</section>
+</div>
+<div class="p-6 bg-surface-container-high/30 border-t border-outline-variant/10 mt-auto">
+<button class="w-full py-2.5 bg-error/10 hover:bg-error/20 text-error border border-error/20 rounded text-[10px] font-label uppercase tracking-widest transition-all active:scale-[0.98]">
+                        Terminate Process
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Polish: Background Aura -->
+<div class="fixed top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-tertiary/5 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+</body></html>

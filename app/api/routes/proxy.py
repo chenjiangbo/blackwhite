@@ -2,8 +2,9 @@ from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.api.request_parsing import parse_json_body
-from app.core.dependencies import get_auth_service, get_openrouter_client, get_proxy_service
+from app.core.dependencies import get_auth_service, get_model_catalog_service, get_openrouter_client, get_proxy_service
 from app.services.auth import AuthService
+from app.services.models import ModelCatalogService
 from app.services.proxy import ProxyService
 
 router = APIRouter(tags=["proxy"])
@@ -25,6 +26,7 @@ async def _proxy(
     if stream_requested:
         upstream_stream, stream_iter = await proxy_service.stream(
             auth_context=auth_context,
+            request_id=request.state.request_id,
             endpoint_type=endpoint_type,
             path=upstream_path,
             payload=request_payload,
@@ -43,6 +45,7 @@ async def _proxy(
 
     proxy_result = await proxy_service.forward_json(
         auth_context=auth_context,
+        request_id=request.state.request_id,
         endpoint_type=endpoint_type,
         path=upstream_path,
         payload=request_payload,
@@ -83,3 +86,14 @@ async def proxy_models(request: Request, auth_service: AuthService = Depends(get
         content=upstream_response,
         headers={"X-Request-Id": request.state.request_id},
     )
+
+
+@router.get("/v1/models")
+async def list_gateway_models(
+    request: Request,
+    auth_service: AuthService = Depends(get_auth_service),
+    model_catalog_service: ModelCatalogService = Depends(get_model_catalog_service),
+):
+    auth_context = await auth_service.authenticate(request)
+    request.state.auth_context = auth_context
+    return JSONResponse(await model_catalog_service.list_enabled_for_apps(), headers={"X-Request-Id": request.state.request_id})

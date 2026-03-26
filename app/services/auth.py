@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from fastapi import Request
 
 from app.core.errors import AppError
+from app.core.config import Settings
 from app.storage.repositories.apps import AppRepository
 
 
@@ -16,7 +17,8 @@ class AuthContext:
 
 
 class AuthService:
-    def __init__(self, app_repository: AppRepository) -> None:
+    def __init__(self, settings: Settings, app_repository: AppRepository) -> None:
+        self._settings = settings
         self._app_repository = app_repository
 
     async def authenticate(self, request: Request) -> AuthContext:
@@ -37,3 +39,9 @@ class AuthService:
             raise AppError("AUTH_APP_DISABLED", "Application is disabled")
         return AuthContext(app_id=record.app_id, app_name=record.app_name, tenant_id=record.tenant_id)
 
+    def authenticate_admin(self, request: Request) -> None:
+        admin_key = request.headers.get("X-Admin-Key")
+        if not admin_key:
+            raise AppError("AUTH_INVALID_ADMIN_KEY", "X-Admin-Key is required")
+        if not secrets.compare_digest(admin_key, self._settings.admin_api_key):
+            raise AppError("AUTH_INVALID_ADMIN_KEY", "Invalid admin credentials")
