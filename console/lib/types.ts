@@ -11,6 +11,12 @@ export type DashboardData = {
   completion_tokens: number;
   total_tokens: number;
   estimated_cost: number;
+  estimated_cost_today: number;
+  estimated_cost_all_time: number;
+  daily_costs: Array<{
+    date: string;
+    estimated_cost: number;
+  }>;
   running_jobs: number;
   total_jobs: number;
   total_apps: number;

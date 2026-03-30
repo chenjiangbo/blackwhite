@@ -23,9 +23,12 @@ export default function ProvidersAndModelsPage() {
 
 function ProvidersAndModels() {
   const searchParams = useSearchParams();
-  const query = searchParams.get('q') ?? '';
+  const initialQuery = searchParams.get('q') ?? '';
   const [page, setPage] = useState(1);
+  const [query, setQuery] = useState(initialQuery);
   const [enabledFilter, setEnabledFilter] = useState<'enabled' | 'all' | 'disabled'>('enabled');
+  const [freeOnly, setFreeOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<'relevance' | 'price_asc' | 'price_desc' | 'context_desc' | 'name_asc'>('relevance');
   const [syncing, setSyncing] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
@@ -39,8 +42,10 @@ function ProvidersAndModels() {
         page_size: 20,
         query,
         enabled: enabledFilter === 'all' ? null : enabledFilter === 'enabled',
+        free_only: freeOnly,
+        sort_by: sortBy,
       }),
-    [enabledFilter, page, query]
+    [enabledFilter, freeOnly, page, query, sortBy]
   );
   const { data, error, refetch } = usePollingJson<AdminModelsResponse>(url, 10000);
 
@@ -107,15 +112,29 @@ function ProvidersAndModels() {
 
   return (
     <div className="p-8 max-w-[1600px] mx-auto">
-      <section className="flex justify-between items-end gap-6 mb-8">
+      <section className="mb-8 space-y-4">
         <div>
           <span className="font-label text-xs text-primary/70 tracking-[0.2em] uppercase">Compute Ecosystem</span>
           <h2 className="text-3xl font-headline font-semibold tracking-tight mt-1">Providers & Models</h2>
-          <p className="mt-2 text-sm text-neutral-500">
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-neutral-500">
             在 `All Catalog` 里把模型纳入网关；启用后模型会出现在可调用目录里，停用后会从可调用集合移除。
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="relative block">
+            <span className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-neutral-500">
+              search
+            </span>
+            <input
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPage(1);
+              }}
+              placeholder="Search models, families, params..."
+              className="w-72 rounded border border-outline-variant/20 bg-surface-container-high py-2 pl-9 pr-3 text-sm text-on-surface outline-none transition-colors placeholder:text-neutral-500 focus:border-primary/40"
+            />
+          </label>
           <div className="relative">
             <select
               value={enabledFilter}
@@ -133,6 +152,37 @@ function ProvidersAndModels() {
               filter_alt
             </span>
           </div>
+          <div className="relative">
+            <select
+              value={sortBy}
+              onChange={(event) => {
+                setSortBy(event.target.value as typeof sortBy);
+                setPage(1);
+              }}
+              className="appearance-none bg-surface-container-high px-4 py-2 pr-9 text-xs font-label uppercase tracking-widest hover:bg-surface-bright transition-all rounded border border-outline-variant/20 text-neutral-300"
+            >
+              <option value="relevance">Best Match</option>
+              <option value="price_asc">Price Low</option>
+              <option value="price_desc">Price High</option>
+              <option value="context_desc">Context High</option>
+              <option value="name_asc">Name A-Z</option>
+            </select>
+            <span className="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-neutral-500">
+              sort
+            </span>
+          </div>
+          <label className="flex items-center gap-2 rounded border border-outline-variant/20 bg-surface-container-high px-3 py-2 text-xs font-label uppercase tracking-widest text-neutral-300">
+            <input
+              type="checkbox"
+              checked={freeOnly}
+              onChange={(event) => {
+                setFreeOnly(event.target.checked);
+                setPage(1);
+              }}
+              className="h-3.5 w-3.5 rounded border-outline-variant/20 bg-surface-container-low accent-[var(--color-primary)]"
+            />
+            Free Only
+          </label>
           <button
             type="button"
             onClick={() => downloadText('managed-models.json', JSON.stringify(data ?? {}, null, 2))}
@@ -167,7 +217,9 @@ function ProvidersAndModels() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-headline font-medium">Model Availability Matrix</h3>
-                <p className="mt-1 text-xs text-theme-subtle">Single click to select. Double click a row to open Model Inspector.</p>
+                <p className="mt-1 text-xs text-theme-subtle">
+                  Multi-word search is supported. Try queries like <span className="font-mono">qwen 30 thinking</span> or filter free models directly.
+                </p>
               </div>
               <span className="bg-surface-container-lowest border border-outline-variant/20 px-3 py-1 text-[10px] font-mono text-neutral-400 rounded">
                 Total: {data?.pagination.total ?? 0} models
@@ -194,6 +246,7 @@ function ProvidersAndModels() {
                       badges: buildCapabilityBadges(model),
                     };
                     const active = selectedModel?.id === model.id;
+                    const isFree = isFreeModel(model);
                     return (
                       <tr
                         key={model.id}
@@ -209,7 +262,19 @@ function ProvidersAndModels() {
                             <span className={`w-2 h-2 rounded-full ${model.is_enabled ? 'bg-tertiary' : 'bg-error'}`}></span>
                             <div className="min-w-0">
                               <div className="text-on-surface font-medium">{truncate(model.name ?? model.id, 28)}</div>
-                              <div className="mt-1 text-[10px] text-neutral-500">{truncate(model.id, 42)}</div>
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-neutral-500">
+                                <span>{truncate(model.id, 42)}</span>
+                                {isFree ? (
+                                  <span className="rounded border border-tertiary/20 bg-tertiary/10 px-1.5 py-0.5 text-[9px] text-tertiary">
+                                    FREE
+                                  </span>
+                                ) : null}
+                                {extractParameterHint(model) !== 'Not disclosed' ? (
+                                  <span className="rounded border border-primary/20 bg-primary/10 px-1.5 py-0.5 text-[9px] text-primary">
+                                    {extractParameterHint(model)}
+                                  </span>
+                                ) : null}
+                              </div>
                             </div>
                           </div>
                         </td>
@@ -460,11 +525,11 @@ function OpenRouterCard({ items }: { items: ManagedModelItem[] }) {
   );
 
   return (
-    <div className="bg-surface/80 kinetic-blur p-6 border border-outline-variant/10 rounded-lg group hover:border-primary/30 transition-all flex flex-col justify-between">
+    <div className="bg-surface/80 kinetic-blur p-5 border border-outline-variant/10 rounded-lg group hover:border-primary/30 transition-all flex flex-col justify-between">
       <div className="flex justify-between items-start">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-white/5 rounded flex items-center justify-center border border-outline-variant/20">
-            <span className="material-symbols-outlined text-white text-2xl">hub</span>
+          <div className="w-11 h-11 bg-white/5 rounded flex items-center justify-center border border-outline-variant/20">
+            <span className="material-symbols-outlined text-white text-xl">hub</span>
           </div>
           <div>
             <h3 className="font-headline font-semibold">OpenRouter</h3>
@@ -476,10 +541,10 @@ function OpenRouterCard({ items }: { items: ManagedModelItem[] }) {
             <span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
             Active
           </span>
-          <span className="text-[10px] text-neutral-500 mt-2 font-mono">{enabled} enabled</span>
+          <span className="text-[10px] text-neutral-500 mt-1.5 font-mono">{enabled} enabled</span>
         </div>
       </div>
-      <div className="mt-8 grid grid-cols-3 gap-4">
+      <div className="mt-5 grid grid-cols-3 gap-3">
         <SmallStat label="Models" value={String(total)} />
         <SmallStat label="Enabled" value={String(enabled)} />
         <SmallStat label="Avg Price" value={averagePrice ? formatPricePerMillion(String(averagePrice)) : '--'} accent />
@@ -499,7 +564,7 @@ function GoogleNativeCard({ items }: { items: ManagedModelItem[] }) {
   }, null);
 
   return (
-    <div className="bg-surface p-6 border border-outline-variant/10 rounded-lg group hover:bg-surface-container transition-all">
+    <div className="bg-surface p-5 border border-outline-variant/10 rounded-lg group hover:bg-surface-container transition-all">
       <div className="flex justify-between items-start">
         <div className="w-10 h-10 bg-surface-container-highest rounded-sm flex items-center justify-center">
           <span className="material-symbols-outlined text-primary/70">cloud</span>
@@ -508,11 +573,11 @@ function GoogleNativeCard({ items }: { items: ManagedModelItem[] }) {
           {items.length > 0 ? 'Connected' : 'Catalog'}
         </span>
       </div>
-      <div className="mt-4">
+      <div className="mt-3">
         <h3 className="font-headline font-medium text-sm">Google Native</h3>
         <p className="text-[10px] text-neutral-500 font-mono mt-1">Vertex AI Gateway</p>
       </div>
-      <div className="mt-6 space-y-2">
+      <div className="mt-4 space-y-2">
         <div className="w-full bg-surface-container-lowest h-1 rounded-full overflow-hidden">
           <div className="bg-primary h-full" style={{ width: `${coverage}%` }}></div>
         </div>
@@ -531,9 +596,9 @@ function GoogleNativeCard({ items }: { items: ManagedModelItem[] }) {
 
 function SmallStat({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="bg-surface-container-lowest/50 p-3 rounded">
+    <div className="bg-surface-container-lowest/50 px-3 py-2.5 rounded">
       <p className="text-[10px] font-label text-neutral-500 uppercase">{label}</p>
-      <p className={`text-lg font-mono font-medium ${accent ? 'text-tertiary' : ''}`}>{value}</p>
+      <p className={`mt-1 text-base font-mono font-medium ${accent ? 'text-tertiary' : ''}`}>{value}</p>
     </div>
   );
 }
@@ -641,6 +706,10 @@ function formatModalities(model: ManagedModelItem): string {
 
 function joinOrFallback(items?: string[] | null): string {
   return items && items.length ? items.join(', ') : 'Unknown';
+}
+
+function isFreeModel(model: ManagedModelItem): boolean {
+  return toNumber(model.pricing.prompt) === 0 && toNumber(model.pricing.completion) === 0;
 }
 
 function isGoogleNativeModel(model: ManagedModelItem): boolean {

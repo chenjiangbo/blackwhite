@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import delete, func, select
 
@@ -225,3 +225,39 @@ class UsageRecordRepository:
             result = await session.execute(delete(UsageRecord).where(UsageRecord.created_at < before))
             await session.commit()
             return int(result.rowcount or 0)
+
+    async def daily_costs(self, *, days: int = 14, query: str | None = None) -> list[dict]:
+        if days < 1:
+            return []
+
+        end_date = datetime.now(UTC).date()
+        start_date = end_date - timedelta(days=days - 1)
+
+        async with self._sessionmaker() as session:
+            stmt = self._apply_filters(
+                select(
+                    func.date_trunc("day", UsageRecord.created_at).label("bucket"),
+                    func.coalesce(func.sum(UsageRecord.estimated_cost), 0).label("estimated_cost"),
+                ),
+                since=datetime.combine(start_date, datetime.min.time(), tzinfo=UTC),
+                query=query,
+            )
+            result = await session.execute(
+                stmt.group_by("bucket").order_by("bucket")
+            )
+            rows = result.all()
+
+        by_date: dict[date, float] = {}
+        for bucket, estimated_cost in rows:
+            if bucket is None:
+                continue
+            bucket_date = bucket.date() if hasattr(bucket, "date") else bucket
+            by_date[bucket_date] = float(estimated_cost)
+
+        return [
+            {
+                "date": current.isoformat(),
+                "estimated_cost": by_date.get(current, 0.0),
+            }
+            for current in (start_date + timedelta(days=offset) for offset in range(days))
+        ]

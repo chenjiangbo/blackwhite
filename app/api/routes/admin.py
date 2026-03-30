@@ -217,6 +217,8 @@ async def admin_models(
     page_size: int = Query(default=25, ge=1, le=200),
     query: str | None = Query(default=None, max_length=255),
     enabled: bool | None = Query(default=None),
+    free_only: bool = Query(default=False),
+    sort_by: str = Query(default="relevance", pattern="^(relevance|price_asc|price_desc|context_desc|name_asc)$"),
     auth_service: AuthService = Depends(get_auth_service),
     admin_service: AdminService = Depends(get_admin_service),
 ):
@@ -227,6 +229,8 @@ async def admin_models(
             page_size=page_size,
             query=query,
             enabled=enabled,
+            free_only=free_only,
+            sort_by=sort_by,
         )
     )
 

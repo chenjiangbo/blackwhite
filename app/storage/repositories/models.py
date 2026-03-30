@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import func, select, update
+from sqlalchemy import and_, asc, desc, func, or_, select, update
 
 from app.core.utils import utcnow
 from app.services.model_capabilities import derive_model_capabilities
@@ -11,17 +11,55 @@ class ModelRepository:
     def __init__(self, sessionmaker) -> None:
         self._sessionmaker = sessionmaker
 
-    def _apply_filters(self, stmt, *, query: str | None = None, enabled: bool | None = None):
+    def _apply_filters(
+        self,
+        stmt,
+        *,
+        query: str | None = None,
+        enabled: bool | None = None,
+        free_only: bool = False,
+    ):
         if query:
-            pattern = f"%{query.strip()}%"
-            stmt = stmt.where(
-                ManagedModel.model_id.ilike(pattern)
-                | ManagedModel.name.ilike(pattern)
-                | ManagedModel.provider.ilike(pattern)
-            )
+            tokens = [token.strip() for token in query.split() if token.strip()]
+            for token in tokens:
+                pattern = f"%{token}%"
+                stmt = stmt.where(
+                    or_(
+                        ManagedModel.model_id.ilike(pattern),
+                        ManagedModel.name.ilike(pattern),
+                        ManagedModel.provider.ilike(pattern),
+                        ManagedModel.description.ilike(pattern),
+                    )
+                )
         if enabled is not None:
             stmt = stmt.where(ManagedModel.is_enabled == enabled)
+        if free_only:
+            stmt = stmt.where(
+                and_(
+                    ManagedModel.input_price.is_not(None),
+                    ManagedModel.output_price.is_not(None),
+                    ManagedModel.input_price == 0,
+                    ManagedModel.output_price == 0,
+                )
+            )
         return stmt
+
+    def _apply_ordering(self, stmt, *, sort_by: str = "relevance", query: str | None = None):
+        if sort_by == "price_asc":
+            price_expr = func.coalesce(ManagedModel.input_price, 999999999) + func.coalesce(ManagedModel.output_price, 999999999)
+            return stmt.order_by(asc(price_expr), ManagedModel.model_id.asc())
+        if sort_by == "price_desc":
+            price_expr = func.coalesce(ManagedModel.input_price, 0) + func.coalesce(ManagedModel.output_price, 0)
+            return stmt.order_by(desc(price_expr), ManagedModel.model_id.asc())
+        if sort_by == "context_desc":
+            return stmt.order_by(desc(func.coalesce(ManagedModel.context_length, 0)), ManagedModel.model_id.asc())
+        if sort_by == "name_asc":
+            return stmt.order_by(ManagedModel.name.asc().nullslast(), ManagedModel.model_id.asc())
+
+        return stmt.order_by(
+            ManagedModel.is_enabled.desc(),
+            ManagedModel.model_id.asc(),
+        )
 
     async def list_models(
         self,
@@ -30,14 +68,21 @@ class ModelRepository:
         page_size: int = 20,
         query: str | None = None,
         enabled: bool | None = None,
+        free_only: bool = False,
+        sort_by: str = "relevance",
     ) -> tuple[list[ManagedModel], int]:
         offset = (page - 1) * page_size
         async with self._sessionmaker() as session:
-            base_stmt = self._apply_filters(select(ManagedModel), query=query, enabled=enabled)
-            count_stmt = self._apply_filters(select(func.count()).select_from(ManagedModel), query=query, enabled=enabled)
+            base_stmt = self._apply_filters(select(ManagedModel), query=query, enabled=enabled, free_only=free_only)
+            count_stmt = self._apply_filters(
+                select(func.count()).select_from(ManagedModel),
+                query=query,
+                enabled=enabled,
+                free_only=free_only,
+            )
             total = int((await session.execute(count_stmt)).scalar_one())
             result = await session.execute(
-                base_stmt.order_by(ManagedModel.is_enabled.desc(), ManagedModel.model_id.asc()).offset(offset).limit(page_size)
+                self._apply_ordering(base_stmt, sort_by=sort_by, query=query).offset(offset).limit(page_size)
             )
             return list(result.scalars().all()), total
 

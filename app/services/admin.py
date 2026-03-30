@@ -25,6 +25,9 @@ class DashboardSummary:
     completion_tokens: int
     total_tokens: int
     estimated_cost: float
+    estimated_cost_today: float
+    estimated_cost_all_time: float
+    daily_costs: list[dict[str, Any]]
     running_jobs: int
     total_jobs: int
     total_apps: int
@@ -59,6 +62,9 @@ class AdminService:
     async def get_dashboard(self, *, since_hours: int | None = None, query: str | None = None) -> dict[str, Any]:
         since = self._resolve_since(since_hours)
         usage = await self._usage_repository.summary_all(since=since, query=query)
+        usage_today = await self._usage_repository.daily_costs(days=1, query=query)
+        usage_all_time = await self._usage_repository.summary_all(query=query)
+        daily_costs = await self._usage_repository.daily_costs(days=14, query=query)
         jobs, _ = await self._job_repository.list_recent(limit=500, since=since, query=query)
         apps, _ = await self._app_repository.list_apps(query=query, page=1, page_size=500)
         top_apps = await self._usage_repository.top_apps(limit=5, since=since, query=query)
@@ -70,6 +76,9 @@ class AdminService:
             completion_tokens=usage["completion_tokens"],
             total_tokens=usage["total_tokens"],
             estimated_cost=usage["estimated_cost"],
+            estimated_cost_today=usage_today[0]["estimated_cost"] if usage_today else 0.0,
+            estimated_cost_all_time=usage_all_time["estimated_cost"],
+            daily_costs=daily_costs,
             running_jobs=running_jobs,
             total_jobs=len(jobs),
             total_apps=len(apps),
@@ -292,12 +301,16 @@ class AdminService:
         page_size: int = 20,
         query: str | None = None,
         enabled: bool | None = None,
+        free_only: bool = False,
+        sort_by: str = "relevance",
     ) -> dict[str, Any]:
         items, total = await self._model_repository.list_models(
             page=page,
             page_size=page_size,
             query=query,
             enabled=enabled,
+            free_only=free_only,
+            sort_by=sort_by,
         )
         return {
             "items": [self._serialize_model(item) for item in items],
