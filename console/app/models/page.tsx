@@ -30,6 +30,7 @@ function ProvidersAndModels() {
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [selectedModelId, setSelectedModelId] = useState<string | null>(null);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
 
   const url = useMemo(
     () =>
@@ -156,8 +157,7 @@ function ProvidersAndModels() {
       {actionError ? <div className="mb-6 rounded-xl border border-error/20 bg-error/10 p-5 text-sm text-error">{actionError}</div> : null}
       {actionMessage ? <div className="mb-6 rounded-xl border border-tertiary/20 bg-tertiary/10 p-5 text-sm text-tertiary">{actionMessage}</div> : null}
 
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-8">
-        <div className="space-y-8">
+      <div className="space-y-8">
           <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.9fr)] gap-4">
             <OpenRouterCard items={openrouterItems} />
             <GoogleNativeCard items={googleNativeItems} />
@@ -165,7 +165,10 @@ function ProvidersAndModels() {
 
           <section className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-headline font-medium">Model Availability Matrix</h3>
+              <div>
+                <h3 className="text-lg font-headline font-medium">Model Availability Matrix</h3>
+                <p className="mt-1 text-xs text-theme-subtle">Single click to select. Double click a row to open Model Inspector.</p>
+              </div>
               <span className="bg-surface-container-lowest border border-outline-variant/20 px-3 py-1 text-[10px] font-mono text-neutral-400 rounded">
                 Total: {data?.pagination.total ?? 0} models
               </span>
@@ -196,6 +199,10 @@ function ProvidersAndModels() {
                         key={model.id}
                         className={`${index % 2 === 1 ? 'bg-surface-container-low/30' : ''} hover:bg-surface-bright transition-colors cursor-pointer ${active ? 'bg-surface-bright' : ''}`}
                         onClick={() => setSelectedModelId(model.id)}
+                        onDoubleClick={() => {
+                          setSelectedModelId(model.id);
+                          setInspectorOpen(true);
+                        }}
                       >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
@@ -267,81 +274,179 @@ function ProvidersAndModels() {
               accent="text-on-surface"
             />
           </section>
+      </div>
+
+      {inspectorOpen && selectedModel ? (
+        <ModelInspectorModal
+          model={selectedModel}
+          onClose={() => setInspectorOpen(false)}
+          onToggleModel={(nextEnabled) => void toggleModel(selectedModel.id, nextEnabled)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function ModelInspectorModal({
+  model,
+  onClose,
+  onToggleModel,
+}: {
+  model: ManagedModelItem;
+  onClose: () => void;
+  onToggleModel: (nextEnabled: boolean) => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim/70 p-6 backdrop-blur-sm" onClick={onClose}>
+      <div
+        className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-outline-variant/15 bg-surface shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b border-outline-variant/10 bg-surface-container-low px-6 py-4">
+          <div>
+            <p className="text-[10px] font-label uppercase tracking-widest text-neutral-500">Model Inspector</p>
+            <h4 className="mt-1 text-lg font-semibold text-on-surface">{model.name ?? model.id}</h4>
+          </div>
+          <button type="button" onClick={onClose} className="rounded border border-outline-variant/15 p-2 text-neutral-400 hover:text-on-surface">
+            <span className="material-symbols-outlined text-sm">close</span>
+          </button>
         </div>
 
-        <aside className="hidden xl:block">
-          <div className="sticky top-24 bg-surface/80 kinetic-blur border border-outline-variant/10 rounded-lg overflow-hidden">
-            <div className="h-0.5 bg-primary w-full"></div>
-            <div className="p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h4 className="text-xs font-label uppercase tracking-widest text-neutral-400">Model Inspector</h4>
-                <span className="material-symbols-outlined text-sm text-neutral-500">close</span>
+        <div className="max-h-[calc(90vh-80px)] overflow-y-auto p-6">
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h5 className="text-base font-semibold text-on-surface">{model.name ?? model.id}</h5>
+                  <p className="mt-1 break-all font-mono text-[10px] text-neutral-500">{model.id}</p>
+                </div>
+                <span
+                  className={`rounded border px-2 py-1 text-[10px] font-label uppercase tracking-widest ${
+                    model.is_enabled
+                      ? 'border-tertiary/20 bg-tertiary/10 text-tertiary'
+                      : 'border-error/20 bg-error/10 text-error'
+                  }`}
+                >
+                  {model.is_enabled ? 'Enabled' : 'Disabled'}
+                </span>
               </div>
 
-              {selectedModel ? (
-                <div className="space-y-6">
-                  <div className="bg-surface-container-lowest p-4 rounded-md border border-outline-variant/5">
-                    <p className="text-[10px] font-mono text-primary mb-2">{'// SELECTED MODEL CONFIG'}</p>
-                    <pre className="font-mono text-[10px] leading-relaxed text-on-surface-variant overflow-x-hidden whitespace-pre-wrap">
+              <div className="rounded-md border border-outline-variant/10 bg-surface-container-low p-4">
+                <p className="text-[10px] font-label uppercase tracking-widest text-neutral-500">Model Summary</p>
+                <p className="mt-2 text-sm leading-6 text-theme-muted">
+                  {model.description?.trim() || 'No model description was provided by the upstream catalog.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              <InspectorStatCard label="Vendor" value={extractVendor(model)} />
+              <InspectorStatCard label="Family" value={extractFamily(model)} />
+              <InspectorStatCard label="Params" value={extractParameterHint(model)} highlight />
+              <InspectorStatCard label="Tokenizer" value={model.architecture?.tokenizer || 'Unknown'} />
+              <InspectorStatCard label="Modalities" value={formatModalities(model)} />
+              <InspectorStatCard label="Reasoning" value={supportsReasoning(model) ? 'Supported' : 'Not flagged'} />
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)]">
+              <div className="bg-surface-container-lowest rounded-md border border-outline-variant/5 p-4">
+                <p className="mb-2 font-mono text-[10px] text-primary">{'// SELECTED MODEL CONFIG'}</p>
+                <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[10px] leading-relaxed text-on-surface-variant">
 {JSON.stringify(
   {
-    id: selectedModel.id,
-    provider: normalizeProviderName(selectedModel),
-    status: selectedModel.is_enabled ? 'available' : 'disabled',
-    context_window: formatContextWindow(selectedModel.context_length),
-    input_cost_per_1m: formatPricePerMillion(selectedModel.pricing.prompt),
-    output_cost_per_1m: formatPricePerMillion(selectedModel.pricing.completion),
-    supported_endpoints: selectedModel.supported_endpoints,
-    supports_streaming: selectedModel.supports_streaming,
-    supports_tools: selectedModel.supports_tools,
-    supports_web_search: selectedModel.supports_web_search,
-    synced_at: selectedModel.synced_at,
+    id: model.id,
+    name: model.name,
+    provider: normalizeProviderName(model),
+    status: model.is_enabled ? 'available' : 'disabled',
+    family: extractFamily(model),
+    parameter_hint: extractParameterHint(model),
+    modality: model.architecture?.modality,
+    input_modalities: model.architecture?.input_modalities,
+    output_modalities: model.architecture?.output_modalities,
+    tokenizer: model.architecture?.tokenizer,
+    instruct_type: model.architecture?.instruct_type,
+    context_window: formatContextWindow(model.context_length),
+    input_cost_per_1m: formatPricePerMillion(model.pricing.prompt),
+    output_cost_per_1m: formatPricePerMillion(model.pricing.completion),
+    supported_endpoints: model.supported_endpoints,
+    supported_parameters: model.supported_parameters,
+    supports_streaming: model.supports_streaming,
+    supports_tools: model.supports_tools,
+    supports_web_search: model.supports_web_search,
+    synced_at: model.synced_at,
   },
   null,
   2
 )}
-                    </pre>
-                  </div>
+                </pre>
+              </div>
 
-                  <div className="space-y-3">
-                    <p className="text-[10px] font-label uppercase tracking-widest text-neutral-500">Catalog Telemetry</p>
-                    <div className="space-y-2">
-                      <InspectorRow label="Provider" value={normalizeProviderName(selectedModel)} accent={false} />
-                      <InspectorRow label="Enabled" value={selectedModel.is_enabled ? 'YES' : 'NO'} accent={selectedModel.is_enabled} />
-                      <InspectorRow label="Streaming" value={selectedModel.supports_streaming ? 'YES' : 'NO'} accent={Boolean(selectedModel.supports_streaming)} />
-                      <InspectorRow label="Search / Tools" value={selectedModel.supports_tools || selectedModel.supports_web_search ? 'YES' : 'NO'} accent={Boolean(selectedModel.supports_tools || selectedModel.supports_web_search)} />
-                      <InspectorRow label="Prompt / 1M" value={formatPricePerMillion(selectedModel.pricing.prompt)} accent={false} />
-                      <InspectorRow label="Completion / 1M" value={formatPricePerMillion(selectedModel.pricing.completion)} accent={false} />
-                    </div>
+              <div className="space-y-6">
+                <div className="space-y-3">
+                  <p className="text-[10px] font-label uppercase tracking-widest text-neutral-500">Catalog Telemetry</p>
+                  <div className="space-y-2">
+                    <InspectorRow label="Provider" value={normalizeProviderName(model)} accent={false} />
+                    <InspectorRow label="Family" value={extractFamily(model)} accent={false} />
+                    <InspectorRow label="Parameter Hint" value={extractParameterHint(model)} accent={false} />
+                    <InspectorRow label="Modality" value={model.architecture?.modality || 'Unknown'} accent={false} />
+                    <InspectorRow label="Input Modalities" value={joinOrFallback(model.architecture?.input_modalities)} accent={false} />
+                    <InspectorRow label="Output Modalities" value={joinOrFallback(model.architecture?.output_modalities)} accent={false} />
+                    <InspectorRow label="Tokenizer" value={model.architecture?.tokenizer || 'Unknown'} accent={false} />
+                    <InspectorRow label="Instruct Type" value={model.architecture?.instruct_type || 'Unknown'} accent={false} />
+                    <InspectorRow label="Enabled" value={model.is_enabled ? 'YES' : 'NO'} accent={model.is_enabled} />
+                    <InspectorRow label="Streaming" value={model.supports_streaming ? 'YES' : 'NO'} accent={Boolean(model.supports_streaming)} />
+                    <InspectorRow label="Reasoning Params" value={supportsReasoning(model) ? 'YES' : 'NO'} accent={supportsReasoning(model)} />
+                    <InspectorRow label="Search / Tools" value={model.supports_tools || model.supports_web_search ? 'YES' : 'NO'} accent={Boolean(model.supports_tools || model.supports_web_search)} />
+                    <InspectorRow label="Prompt / 1M" value={formatPricePerMillion(model.pricing.prompt)} accent={false} />
+                    <InspectorRow label="Completion / 1M" value={formatPricePerMillion(model.pricing.completion)} accent={false} />
+                    <InspectorRow label="Endpoints" value={joinOrFallback(model.supported_endpoints)} accent={false} />
                   </div>
+                </div>
 
+                <div className="space-y-3">
+                  <p className="text-[10px] font-label uppercase tracking-widest text-neutral-500">Supported Parameters</p>
+                  <div className="flex flex-wrap gap-2">
+                    {(model.supported_parameters ?? []).length ? (
+                      (model.supported_parameters ?? []).map((parameter) => (
+                        <span
+                          key={`${model.id}-${parameter}`}
+                          className="rounded border border-outline-variant/10 bg-surface-container-highest px-2 py-1 text-[10px] font-mono text-theme-muted"
+                        >
+                          {parameter}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-xs text-neutral-500">No parameter metadata published by upstream catalog.</span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-3 md:flex-row">
                   <button
                     type="button"
-                    onClick={() => void toggleModel(selectedModel.id, !selectedModel.is_enabled)}
-                    className={`block w-full rounded-sm border py-2 text-center text-xs font-label uppercase tracking-widest transition-all ${
-                      selectedModel.is_enabled
+                    onClick={() => onToggleModel(!model.is_enabled)}
+                    className={`block flex-1 rounded-sm border py-2 text-center text-xs font-label uppercase tracking-widest transition-all ${
+                      model.is_enabled
                         ? 'border-error/20 bg-error/10 text-error hover:bg-error/20'
                         : 'border-tertiary/20 bg-tertiary/10 text-tertiary hover:bg-tertiary/20'
                     }`}
                   >
-                    {selectedModel.is_enabled ? 'Remove From Gateway' : 'Add To Gateway'}
+                    {model.is_enabled ? 'Remove From Gateway' : 'Add To Gateway'}
                   </button>
 
                   <a
-                    href={`https://openrouter.ai/models/${encodeURIComponent(selectedModel.id)}`}
+                    href={`https://openrouter.ai/models/${encodeURIComponent(model.id)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="block w-full bg-surface-container-highest hover:bg-surface-bright py-2 text-center text-xs font-label uppercase tracking-widest border border-outline-variant/20 transition-all rounded-sm"
+                    className="block flex-1 rounded-sm border border-outline-variant/20 bg-surface-container-highest py-2 text-center text-xs font-label uppercase tracking-widest transition-all hover:bg-surface-bright"
                   >
                     View Model Docs
                   </a>
                 </div>
-              ) : (
-                <div className="text-sm text-neutral-500">No model selected.</div>
-              )}
+              </div>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );
@@ -433,6 +538,15 @@ function SmallStat({ label, value, accent = false }: { label: string; value: str
   );
 }
 
+function InspectorStatCard({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
+  return (
+    <div className="rounded-md border border-outline-variant/10 bg-surface-container-low p-3">
+      <p className="text-[10px] font-label uppercase tracking-widest text-neutral-500">{label}</p>
+      <p className={`mt-1 text-sm font-medium ${highlight ? 'text-primary' : 'text-on-surface'}`}>{value}</p>
+    </div>
+  );
+}
+
 function CapabilityBadge({ label, tone }: { label: string; tone: 'primary' | 'tertiary' | 'neutral' }) {
   const toneClass =
     tone === 'tertiary'
@@ -486,6 +600,47 @@ function normalizeProviderName(model: ManagedModelItem): string {
     return 'OpenRouter';
   }
   return provider;
+}
+
+function extractVendor(model: ManagedModelItem): string {
+  const name = model.name ?? '';
+  const prefix = name.split(':')[0]?.trim();
+  if (prefix && prefix.length < name.length) {
+    return prefix;
+  }
+  return model.id.split('/')[0] || 'Unknown';
+}
+
+function extractFamily(model: ManagedModelItem): string {
+  const name = (model.name ?? model.id).replace(/^[^:]+:\s*/, '').trim();
+  const parts = name.split(/\s+/);
+  return parts.slice(0, Math.min(parts.length, 3)).join(' ') || model.id;
+}
+
+function extractParameterHint(model: ManagedModelItem): string {
+  const haystack = `${model.name ?? ''} ${model.id} ${model.description ?? ''}`;
+  const match = haystack.match(/\b\d+(?:\.\d+)?\s*[bm](?:\s*a\d+(?:\.\d+)?\s*[bm])?\b/i);
+  if (match) {
+    return match[0].replace(/\s+/g, '').toUpperCase();
+  }
+  return 'Not disclosed';
+}
+
+function supportsReasoning(model: ManagedModelItem): boolean {
+  const parameters = new Set((model.supported_parameters ?? []).map((item) => item.toLowerCase()));
+  return parameters.has('reasoning') || parameters.has('include_reasoning');
+}
+
+function formatModalities(model: ManagedModelItem): string {
+  const inputs = model.architecture?.input_modalities ?? [];
+  const outputs = model.architecture?.output_modalities ?? [];
+  const inLabel = inputs.length ? inputs.join(', ') : 'unknown';
+  const outLabel = outputs.length ? outputs.join(', ') : 'unknown';
+  return `${inLabel} -> ${outLabel}`;
+}
+
+function joinOrFallback(items?: string[] | null): string {
+  return items && items.length ? items.join(', ') : 'Unknown';
 }
 
 function isGoogleNativeModel(model: ManagedModelItem): boolean {

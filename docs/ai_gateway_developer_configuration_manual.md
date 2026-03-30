@@ -261,6 +261,14 @@ docker compose run --rm ai-gateway python scripts/create_app.py \
 * 你的应用只拿到自己的 `app_id + api_key`
 * 所有 chat、search、job、usage 都走 Gateway
 
+在写死模型 ID 前，先确认当前网关已启用哪些模型：
+
+```bash
+curl http://127.0.0.1:3001/api/gateway/models
+```
+
+如果目标模型未启用，需要先在 Console 同步模型目录并启用，或者改用 `/v1/models` 返回的可用模型。
+
 ### 第三步：按场景选接口
 
 #### 普通聊天
@@ -309,7 +317,7 @@ curl http://127.0.0.1:8080/proxy/openrouter/chat/completions \
   -H 'Authorization: Bearer my-ai-app-secret' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "stream": false,
     "messages": [
       {"role": "user", "content": "Reply with exactly: ok"}
@@ -326,7 +334,7 @@ curl -N http://127.0.0.1:8080/proxy/openrouter/chat/completions \
   -H 'Content-Type: application/json' \
   -H 'Accept: text/event-stream' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "stream": true,
     "messages": [
       {"role": "user", "content": "Count from 1 to 5."}
@@ -342,7 +350,7 @@ curl http://127.0.0.1:8080/proxy/openrouter/chat/completions \
   -H 'Authorization: Bearer my-ai-app-secret' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "stream": false,
     "messages": [
       {"role": "user", "content": "请搜索并总结最近的 AI 基础设施动态。"}
@@ -361,7 +369,7 @@ curl http://127.0.0.1:8080/jobs/openrouter/chat/completions \
   -H 'Authorization: Bearer my-ai-app-secret' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "stream": false,
     "messages": [
       {"role": "user", "content": "请搜索并总结最近的 AI 基础设施动态。"}

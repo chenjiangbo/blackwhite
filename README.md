@@ -73,6 +73,14 @@ curl http://127.0.0.1:8080/v1/ready
 curl http://127.0.0.1:3001/
 ```
 
+建议在正式调用前先确认当前已启用模型：
+
+```bash
+curl http://127.0.0.1:3001/api/gateway/models
+```
+
+如果文档示例里的模型未启用，请先在 Console 同步并启用，或改用 `/v1/models` / Console 返回的模型 ID。
+
 说明：
 
 - Gateway: `http://127.0.0.1:8080`
@@ -88,7 +96,7 @@ curl http://127.0.0.1:8080/proxy/openrouter/chat/completions \
   -H 'Authorization: Bearer demo-app-key' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "messages": [{"role": "user", "content": "Reply with exactly: ok"}],
     "stream": false
   }'
@@ -103,7 +111,7 @@ curl -N http://127.0.0.1:8080/proxy/openrouter/chat/completions \
   -H 'Content-Type: application/json' \
   -H 'Accept: text/event-stream' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "messages": [{"role": "user", "content": "Count from 1 to 5."}],
     "stream": true
   }'
@@ -117,7 +125,7 @@ curl http://127.0.0.1:8080/proxy/openrouter/chat/completions \
   -H 'Authorization: Bearer demo-app-key' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "messages": [{"role": "user", "content": "请搜索并简短说明 OpenRouter web search 的作用。"}],
     "plugins": [{"id": "web", "engine": "exa", "max_results": 2}],
     "stream": false
@@ -134,7 +142,7 @@ curl http://127.0.0.1:8080/jobs/openrouter/chat/completions \
   -H 'Authorization: Bearer demo-app-key' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "google/gemini-3.1-flash-lite-preview",
+    "model": "google/gemini-2.5-flash-lite",
     "messages": [{"role": "user", "content": "请搜索 OpenRouter web search plugin 的用途，并简短回答。"}],
     "plugins": [{"id": "web", "engine": "exa", "max_results": 2}],
     "stream": false
